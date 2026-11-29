@@ -2,7 +2,7 @@
 layout: default
 ---
 <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
-  <p class="post-back mono"><a href="{{ '/#notes' | relative_url }}">← all notes</a></p>
+  <p class="post-back mono"><a href="{{ '/#articles' | relative_url }}">← all articles</a></p>
   <header class="post-header">
     <h1 class="post-title" itemprop="headline">{{ page.title | escape }}</h1>
     {%- if page.description %}
@@ -24,7 +24,7 @@ layout: default
   </div>
 
   <footer class="post-footer">
-    <p>Written by {{ site.author }}, a full-stack engineer. {{ site.availability }}.</p>
+    <p>Written by {{ site.author }}, a backend &amp; full-stack software engineer. {{ site.availability }}.</p>
     <ul class="hero-links">
       <li><a class="btn btn-primary" href="mailto:{{ site.email }}">Email me</a></li>
       <li><a class="btn" href="{{ site.resume_url }}" target="_blank" rel="noopener">Résumé</a></li>

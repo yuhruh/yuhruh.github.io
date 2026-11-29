@@ -1,0 +1,21 @@
+# "Selected achievements" cards on the home page: problem → result, 3–4 items.
+# Work items stay anonymous (no client, product, feature or metric names).
+- where: Pet Tracker · Data collection
+  title: A price scraper that knows when it's broken
+  text: Monthly scraper across two Taiwan shopping sites, ranked by NT$ per kg. It survives hashed class names, tells a changed layout apart from "no results" and raises an alert, and is tested against saved HTML fixtures.
+  link: /projects/pet-tracker/
+  link_label: Case study
+
+- where: At work · Type safety
+  title: One schema, three platforms
+  text: Built a TypeScript code-generation pipeline that emits Swift and Kotlin from one schema, replacing duplicated hand-written code across web, iOS and Android.
+
+- where: Household Tracker · Reliability
+  title: Exactly one reminder a day, even when the job runs twice
+  text: Unique indexes act as locks, and a push only counts as delivered once the device confirms it.
+  link: /notes/one-reminder-a-day/
+  link_label: Read the write-up
+
+- where: Own apps · Operations
+  title: Two production apps, built and run solo
+  text: About 1,440 tests, security scans in CI, encrypted backups and Sentry alerts, for two Rails 8 apps my family uses every day.

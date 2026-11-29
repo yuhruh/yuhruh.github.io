@@ -1,7 +1,7 @@
 # Work history, newest first. Wording mirrors the résumé.
 # Keep the current role anonymous: no client, product, feature or metric names
 # (see the confidentiality clause in the contractor agreement).
-- role: Full-Stack Builder
+- role: Full-Stack Software Engineer (Contract)
   org: Early-stage US startup
   note: Independent Contractor, Remote
   period: 2026.07 — Present
@@ -16,32 +16,30 @@
       text: Added per-device delivery receipts to push notifications; changed webhook and inbound-email handlers that reported success while dropping data so they fail loudly instead.
     - lead: Production debugging
       text: Own QA-reported bugs from root cause to tested builds on all three platforms in a codebase I joined mid-project, including time-zone bugs caused by computing weeks in UTC.
-    - lead: AI-assisted, human-owned delivery
-      text: Designed a Claude Code pipeline where every ticket runs in its own git worktree, with a root-cause write-up and plan I approve, then implementation, tests on web, iOS and Android, and a reviewed PR. Added a self-hosted Ubuntu server to run tickets in parallel.
+    - lead: Delivery ownership
+      text: I approve every root-cause write-up and plan, review every diff, and verify on web, iOS and Android before a PR goes up. AI agents (Claude Code) do the first draft in isolated git worktrees on a self-hosted server, so several tickets move in parallel.
 
-- role: Career transition
-  org: Career break
-  note: Taiwan, Remote
+- role: Software Engineering Training & Independent Projects
+  note: Full-time career transition, Taiwan
   period: 2023.05 — 2026.06
-  tagline: From materials and process engineering into software
   stack: [Ruby, Rails 8, Hotwire, PostgreSQL, Solid Queue, Minitest]
   points:
     - lead: Launch School
       text: Completed Launch School's mastery-based software engineering program.
-    - lead: Two apps end to end
-      text: Designed, built and now run Pet Tracker and Household Tracker (see Projects), both Ruby on Rails 8 apps in daily use.
+    - lead: Two production apps
+      text: Designed, built and run Pet Tracker and Household Tracker (see Case studies), with about 1,440 tests covering bill parsing, recurring-bill generation, reminder de-duplication, access control, time zones and backups.
 
 - role: Global Process Engineer
   org: Isola Group
   period: 2018 — 2023
   tagline: Copper-clad laminates for printed circuit boards
   points:
-    - lead: Cross-site programs
-      text: Led international product development projects with R&D, production and customer teams across sites, delivering complex technical programs on schedule.
+    - lead: Distributed teams
+      text: Led international product development across sites in Taiwan, Germany and the U.S., coordinating R&D, production and customer teams across time zones and delivering complex technical programs on schedule.
     - lead: Root-cause analysis
-      text: Resolved raw-material and process bottlenecks through root-cause analysis and durable corrective actions.
+      text: Traced production defects and raw-material and process bottlenecks to their root causes, then made the fixes last with corrective actions and the SAP bill-of-materials changes they required.
     - lead: Data
-      text: Built materials BOMs in SAP and analyzed production data to compare new products against existing ones.
+      text: Analyzed production data to compare new products against existing ones.
 
 - role: R&D, Quality and Technical Support Engineer
   org: Nan Ya Plastics
@@ -49,7 +47,7 @@
   tagline: Copper foil and PCB materials
   points:
     - lead: Customer impact
-      text: Led a copper-foil quality evaluation project that produced a $3.0M/month revenue increase; turned client feedback into technical fixes and a quality-management process the team adopted.
+      text: Led a copper-foil quality evaluation project that produced an NT$3.0M/month revenue increase; turned client feedback into technical fixes and a quality-management process the team adopted.
     - lead: Quality systems
       text: Prepared APQP / PPAP documentation for automotive certification and audited the production line against standard operating procedures.
     - lead: R&D

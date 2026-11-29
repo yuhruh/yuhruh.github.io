@@ -294,6 +294,88 @@ p { margin: 0 0 0.9em; }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .ss, .highlight .sr { color: var(--ok); }
 .highlight .no, .highlight .nc, .highlight .mi { color: var(--open); }
 
+/* ---------- hero positioning ---------- */
+.hero .hero-role { color: var(--ink); font-size: 1.2rem; font-weight: 600; margin: 10px 0 2px; }
+.hero-stack { color: var(--muted); margin: 0 0 14px; }
+.hero-tagline { font-size: 1.15rem; margin-bottom: 12px; }
+.hero-lede p { margin-bottom: 10px; color: var(--muted); }
+.hero-lede { margin-bottom: 18px; }
+.fact-label { width: 80px; }
+
+/* ---------- selected achievements ---------- */
+.achievements {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+}
+.achievement {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 18px 20px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.achievement-where { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.achievement-title { font-size: 1.05rem; font-weight: 600; }
+.achievement p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.achievement-link { margin-top: auto; padding-top: 6px; font-size: 0.9rem; font-weight: 500; }
+
+/* ---------- case study cards ---------- */
+.card-title a { color: var(--ink); }
+.card-title a:hover { color: var(--accent); }
+.capabilities { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.capabilities li {
+  padding: 3px 10px; border-radius: 999px; font-size: 0.8rem;
+  border: 1px solid var(--line); color: var(--ink);
+}
+.outline { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.outline div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.outline dt { color: var(--accent); font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.outline dd { margin: 2px 0 0; color: var(--muted); font-size: 0.82rem; line-height: 1.35; }
+
+/* ---------- about: overlap and fit ---------- */
+.fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.panel {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 20px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.panel-title { color: var(--muted); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.panel-note { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.overlap { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.overlap caption { caption-side: bottom; text-align: left; color: var(--muted); font-size: 0.8rem; padding-top: 8px; }
+.overlap th, .overlap td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.overlap tr:last-child th, .overlap tr:last-child td { border-bottom: 0; }
+.overlap th { text-align: left; font-weight: 500; padding-right: 12px; }
+.overlap td { text-align: right; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.bar { display: block; height: 5px; margin-top: 5px; border-radius: 3px; background: var(--line); position: relative; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--ok); }
+
+/* ---------- case study pages ---------- */
+.case-study { max-width: 80ch; }
+.cs-eyebrow { color: var(--accent); margin-bottom: 10px; }
+.case-study .post-header .metrics { margin-top: 16px; }
+.case-study .post-header .card-actions { border-top: 0; padding-top: 0; }
+.diagram {
+  overflow-x: auto; margin: 18px 0; padding: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.diagram svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.diagram text { font-family: var(--mono); font-size: 11.5px; fill: var(--ink); }
+.diagram .d-muted { fill: var(--muted); font-size: 10.5px; }
+.diagram .d-box { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
+.diagram .d-core { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+.diagram .d-edge { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+.diagram .d-arrow { fill: var(--muted); }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+.table-wrap table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.92rem; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+.table-wrap th { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.table-wrap td:first-child { white-space: nowrap; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.cs-video { display: flex; gap: 20px; align-items: center; }
+.cs-video video {
+  flex: none; width: 200px; max-width: 100%; height: auto; aspect-ratio: 9 / 16;
+  border-radius: 14px; background: var(--media-bg);
+}
+.cs-video p { color: var(--muted); margin: 0; }
+
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 28px 0 40px; color: var(--muted); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -312,6 +394,9 @@ p { margin: 0 0 0.9em; }
   .card:not(.has-media) .bullets { columns: 1; }
   .skill-row, .job { grid-template-columns: 1fr; gap: 6px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .achievements, .fit { grid-template-columns: 1fr; }
+  .outline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-video { flex-direction: column; align-items: flex-start; }
   .facts li { flex-direction: column; gap: 0; }
   .cta { padding: 24px 18px; }
   .section { padding: 36px 0; }

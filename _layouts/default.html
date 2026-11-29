@@ -20,6 +20,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {%- feed_meta %}
+    {%- if page.url == "/" %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "name": {{ site.author | jsonify }},
+        "jobTitle": {{ site.role | jsonify }},
+        "description": {{ site.description | strip | jsonify }},
+        "url": {{ site.url | jsonify }},
+        "image": {{ '/assets/images/about.jpg' | absolute_url | jsonify }},
+        "sameAs": [
+          "https://github.com/{{ site.github_username }}",
+          "https://www.linkedin.com/in/{{ site.linkedin_username }}"
+        ],
+        "knowsAbout": ["TypeScript", "Node.js", "NestJS", "Ruby on Rails", "PostgreSQL", "API design", "Background jobs"]
+      }
+    }
+    </script>
+    {%- endif %}
   </head>
 
   <body>
@@ -30,9 +51,10 @@
         <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-prompt">~/</span>rita-huang</a>
         <nav class="nav" aria-label="Sections">
           <a href="{{ '/#experience' | relative_url }}">experience</a>
-          <a href="{{ '/#projects' | relative_url }}">projects</a>
-          <a href="{{ '/#skills' | relative_url }}">skills</a>
+          <a href="{{ '/#projects' | relative_url }}">case&nbsp;studies</a>
+          <a href="{{ '/#articles' | relative_url }}">articles</a>
           <a href="{{ '/#open-source' | relative_url }}">open&nbsp;source</a>
+          <a href="{{ '/#skills' | relative_url }}">skills</a>
           <a href="mailto:{{ site.email }}" class="nav-cta">hire&nbsp;me</a>
         </nav>
       </div>

@@ -1,0 +1,64 @@
+---
+layout: default
+---
+{%- assign p = site.data.projects | where: "name", page.project | first -%}
+<article class="post case-study">
+  <p class="post-back mono"><a href="{{ '/#projects' | relative_url }}">← all case studies</a></p>
+  <header class="post-header">
+    <p class="cs-eyebrow mono">Case study · {{ p.year }}</p>
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    {%- if page.description %}
+    <p class="post-dek">{{ page.description }}</p>
+    {%- endif %}
+    {%- if p.metrics %}
+    <ul class="metrics mono" aria-label="Key facts">
+      {%- for m in p.metrics %}<li>{{ m }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    <ul class="capabilities" aria-label="Engineering shown">
+      {%- for c in p.capabilities %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+    <div class="card-actions">
+      {%- if p.source %}<a class="btn btn-sm btn-primary" href="{{ p.source }}" target="_blank" rel="noopener">View code ↗</a>{% endif %}
+      {%- for d in p.docs %}<a class="btn btn-sm" href="{{ d.url }}" target="_blank" rel="noopener">{{ d.label }} ↗</a>{% endfor %}
+      {%- if p.live %}<a class="btn btn-sm" href="{{ p.live }}" target="_blank" rel="noopener">{{ p.live_label | default: "Live app" }} ↗</a>{% endif %}
+      {%- if p.ci_badge %}<a class="ci-badge" href="{{ p.ci_url }}" target="_blank" rel="noopener"><img src="{{ p.ci_badge }}" alt="{{ p.name }} CI status" height="20" loading="lazy"></a>{% endif %}
+    </div>
+  </header>
+
+  <div class="post-content prose">
+    {{ content }}
+
+    <h2 id="features">What it does</h2>
+    <ul>
+      {%- for pt in p.points %}
+      <li><strong>{{ pt.lead }}:</strong> {{ pt.text }}</li>
+      {%- endfor %}
+    </ul>
+
+    {%- if p.video %}
+    <h2 id="demo">Demo</h2>
+    <div class="cs-video">
+      <video width="240" height="427" controls playsinline muted preload="none" poster="{{ p.poster | relative_url }}" aria-label="{{ p.video_label | default: p.name }}">
+        <source src="{{ p.video | relative_url }}" type="video/mp4">
+        <a href="{{ p.video | relative_url }}">Watch the {{ p.name }} walkthrough</a>
+      </video>
+      <p>{{ p.video_label }}. The live app is invite-only because it holds my family's real data. I can walk you through it on a call.</p>
+    </div>
+    {%- endif %}
+
+    <h2 id="stack">Stack</h2>
+    <ul class="tags" aria-label="Tech stack">
+      {%- for t in p.stack %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+  </div>
+
+  <footer class="post-footer">
+    <p>Built by {{ site.author }}, a backend &amp; full-stack software engineer. {{ site.availability }}.</p>
+    <ul class="hero-links">
+      <li><a class="btn btn-primary" href="mailto:{{ site.email }}">Email me</a></li>
+      <li><a class="btn" href="{{ site.resume_url }}" target="_blank" rel="noopener">Résumé</a></li>
+      <li><a class="btn" href="{{ '/' | relative_url }}">Portfolio</a></li>
+    </ul>
+  </footer>
+</article>
