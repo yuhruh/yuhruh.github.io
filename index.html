@@ -9,7 +9,7 @@ layout: default
       <span>{{ site.availability }}</span>
     </p>
     <h1 id="hero-name">Rita Huang</h1>
-    <p class="hero-role">{{ site.role }}</p>
+    <p class="hero-role">{{ site.role }} · {{ site.role_remote }}</p>
     <p class="hero-stack mono">{{ site.role_stack }}</p>
     <p class="hero-tagline">{{ site.tagline }}</p>
     <div class="hero-lede">
@@ -19,15 +19,16 @@ layout: default
         iOS and Android.
       </p>
       <p>
-        Before software I spent ten years in process and R&amp;D engineering. I bring that habit of
-        root-cause analysis, working on my own, and owning a problem from report to fix.
+        Before software I spent ten years in process and R&amp;D engineering, most recently running product
+        development with teams in Taiwan, Germany and the U.S. I bring that habit of root-cause analysis,
+        working across time zones, and owning a problem from report to fix.
       </p>
     </div>
     <ul class="facts mono">
       <li><span class="fact-label">Based in</span>{{ site.location }}</li>
       <li><span class="fact-label">Hours</span>{{ site.work_hours }}</li>
-      <li><span class="fact-label">Overlap</span>{{ site.overlap }}</li>
       <li><span class="fact-label">Open to</span>{{ site.open_to }}</li>
+      <li><span class="fact-label">Focus</span>{{ site.focus }}</li>
     </ul>
     <ul class="hero-links">
       <li><a class="btn btn-primary" href="{{ site.resume_url }}" target="_blank" rel="noopener">Résumé</a></li>
@@ -227,7 +228,7 @@ layout: default
     <div class="panel">
       <h3 class="panel-title mono">Where I fit best</h3>
       <ul class="tags">
-        <li>B2B SaaS</li><li>Manufacturing &amp; industrial tech</li><li>Scientific software</li><li>Workflow automation</li><li>Developer tools</li><li>HealthTech</li><li>ClimateTech</li>
+        <li>B2B SaaS</li><li>Manufacturing &amp; industrial tech</li><li>Climate &amp; materials</li><li>Scientific software</li><li>Health &amp; pet care</li><li>Consumer apps</li><li>Workflow automation</li><li>Developer tools</li>
       </ul>
       <p class="panel-note">Teams of roughly 5–50 that hire for ownership. My ten years in materials and process engineering are most useful where software meets factories, labs or physical products.</p>
     </div>
@@ -236,7 +237,7 @@ layout: default
 
 <section class="cta" aria-labelledby="cta-title">
   <h2 id="cta-title">Hiring for a backend or full-stack role?</h2>
-  <p>{{ site.open_to }}. {{ site.work_hours }}.</p>
+  <p>{{ site.open_to }}.<br>Hours: {{ site.work_hours }}.</p>
   <ul class="hero-links">
     <li><a class="btn btn-primary" href="mailto:{{ site.email }}">Email me</a></li>
     <li><a class="btn" href="{{ site.resume_url }}" target="_blank" rel="noopener">Résumé</a></li>

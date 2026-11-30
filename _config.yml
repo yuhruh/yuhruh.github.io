@@ -20,20 +20,21 @@
 
 title: Rita (Yu Ru) Huang
 author: Rita Huang
-role: Backend-leaning Full-stack Engineer
+role: Full-stack / Backend Engineer
+role_remote: Remote (EU hours)
 role_stack: TypeScript · Node.js · NestJS · Ruby on Rails · PostgreSQL
 tagline: I build reliable production systems for distributed teams.
 # Availability shown at the top of the home page.
-availability: Open to remote full-time or contract roles
+availability: Open to remote roles · EU hours (CET)
 location: Taiwan (GMT+8)
-work_hours: 13:00–23:00 GMT+8 · Works CET hours (overlap 09:00–16:00 CET daily)
-overlap: 7–8 h of the CET/CEST workday · US East Coast mornings
-open_to: International remote employment or contracts, Available as B2B contractor (monthly invoicing) or via EOR (Deel, Remote.com, Oyster)
+work_hours: 06:00–16:00 CET (07:00–17:00 CEST) · 7–8 h overlap with the EU workday (13:00–23:00 Taiwan)
+open_to: Full-time via EOR (Deel, Remote, Oyster) or B2B contract (monthly invoicing) · No visa sponsorship needed
+focus: Full-stack or backend · Not considering gambling or crypto
 resume_url: https://yuhruh.github.io/resume.pdf
 email: yuhruhgrape@gmail.com
 lang: en
 description: >- # this means to ignore newlines until "baseurl:"
-  Rita Huang is a backend-focused full-stack software engineer in Taiwan, working remotely. She builds
+  Rita Huang is a backend-focused full-stack software engineer in Taiwan, working remotely on EU hours (CET). She builds
   APIs, background jobs and production systems with TypeScript, NestJS, Ruby on Rails and PostgreSQL.
 google_analytics: UA-000000000-0
 timezone: Asia/Taipei
