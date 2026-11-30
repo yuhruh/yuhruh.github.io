@@ -19,7 +19,7 @@
     - lead: Delivery ownership
       text: I approve every root-cause write-up and plan, review every diff, and verify on web, iOS and Android before a PR goes up. AI agents (Claude Code) do the first draft in isolated git worktrees on a self-hosted server, so several tickets move in parallel.
 
-- role: Software Engineering Training & Independent Projects
+- role: Software Engineering Training & Independent Product Development
   note: Full-time career transition, Taiwan
   period: 2023.05 — 2026.06
   stack: [Ruby, Rails 8, Hotwire, PostgreSQL, Solid Queue, Minitest]

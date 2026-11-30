@@ -1,11 +1,5 @@
 # Open-source contributions, newest first. status: merged | open
 - repo: abhigyanpatwari/GitNexus
-  title: Restore web chat history across page reloads
-  url: https://github.com/abhigyanpatwari/GitNexus/pull/4152
-  date: Nov 2026
-  status: open
-
-- repo: abhigyanpatwari/GitNexus
   title: Replace scattered console.log calls with a dev-only debug logger
   url: https://github.com/abhigyanpatwari/GitNexus/pull/4147
   date: Nov 2026
@@ -16,6 +10,18 @@
   url: https://github.com/serpapi/serpapi-ruby/pull/48
   date: Nov 2026
   status: merged
+
+- repo: svenfuchs/rails-i18n
+  title: Add missing keys and translations to zh-TW
+  url: https://github.com/svenfuchs/rails-i18n/pull/1171
+  date: May 2026
+  status: merged
+
+- repo: abhigyanpatwari/GitNexus
+  title: Restore web chat history across page reloads
+  url: https://github.com/abhigyanpatwari/GitNexus/pull/4152
+  date: Nov 2026
+  status: open
 
 - repo: serpapi/serpapi-javascript
   title: Remove leftovers of the removed engine types from the docs
@@ -34,12 +40,6 @@
   url: https://github.com/rails/rails/pull/58866
   date: Sep 2026
   status: open
-
-- repo: svenfuchs/rails-i18n
-  title: Add missing keys and translations to zh-TW
-  url: https://github.com/svenfuchs/rails-i18n/pull/1171
-  date: May 2026
-  status: merged
 
 - repo: railsbridge/docs
   title: Add sites.yml for the zh locale

@@ -18,18 +18,18 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Rita Huang
+title: Rita (Yu Ru) Huang
 author: Rita Huang
-role: Backend & Full-Stack Software Engineer
+role: Backend-leaning Full-stack Engineer
 role_stack: TypeScript · Node.js · NestJS · Ruby on Rails · PostgreSQL
 tagline: I build reliable production systems for distributed teams.
 # Availability shown at the top of the home page.
 availability: Open to remote full-time or contract roles
 location: Taiwan (GMT+8)
-work_hours: 13:00–23:00 GMT+8
+work_hours: 13:00–23:00 GMT+8 · Works CET hours (overlap 09:00–16:00 CET daily)
 overlap: 7–8 h of the CET/CEST workday · US East Coast mornings
-open_to: International remote employment or contracts
-resume_url: "https://drive.google.com/file/d/1pHB6HxH8wLFIZ1xDC9Qb-ctvcue6EPQf/view?usp=sharing"
+open_to: International remote employment or contracts, Available as B2B contractor (monthly invoicing) or via EOR (Deel, Remote.com, Oyster)
+resume_url: https://yuhruh.github.io/resume.pdf
 email: yuhruhgrape@gmail.com
 lang: en
 description: >- # this means to ignore newlines until "baseurl:"
