@@ -295,12 +295,11 @@ p { margin: 0 0 0.9em; }
 .highlight .no, .highlight .nc, .highlight .mi { color: var(--open); }
 
 /* ---------- hero positioning ---------- */
-.hero .hero-role { color: var(--ink); font-size: 1.2rem; font-weight: 600; margin: 10px 0 2px; }
-.hero-stack { color: var(--muted); margin: 0 0 14px; }
+.hero .hero-role { color: var(--ink); font-size: 1.2rem; font-weight: 600; margin: 10px 0 14px; }
 .hero-tagline { font-size: 1.15rem; margin-bottom: 12px; }
 .hero-lede p { margin-bottom: 10px; color: var(--muted); }
 .hero-lede { margin-bottom: 18px; }
-.fact-label { width: 80px; }
+.fact-label { width: 18ch; }
 
 /* ---------- selected achievements ---------- */
 .achievements {

@@ -20,17 +20,21 @@
 
 title: Rita (Yu Ru) Huang
 author: Rita Huang
-role: Full-stack / Backend Engineer
-role_remote: Remote (EU hours)
-role_stack: TypeScript · Node.js · NestJS · Ruby on Rails · PostgreSQL
-tagline: I build reliable production systems for distributed teams.
-# Availability shown at the top of the home page.
-availability: Open to remote roles · EU hours (CET)
-location: Taiwan (GMT+8)
-work_hours: 06:00–16:00 CET (07:00–17:00 CEST) · 7–8 h overlap with the EU workday (13:00–23:00 Taiwan)
-open_to: Full-time via EOR (Deel, Remote, Oyster) or B2B contract (monthly invoicing) · No visa sponsorship needed
-focus: Full-stack or backend · Not considering gambling or crypto
-languages: Mandarin (native) · English (professional working) · Japanese (basic conversational)
+role: Backend-focused Full-stack Engineer
+role_remote: Remote, EU hours
+tagline: I build backend systems that fail loudly, not silently — APIs, background jobs and integrations that teams can trust in production.
+# Status line at the top of the home page, also used in post and case-study footers.
+availability: Available now · Remote roles on EU hours
+# "Quick facts" rows on the home page.
+location: Taiwan (GMT+8) · Remote only; open to occasional travel to a European office
+eu_overlap: 7–8 hours every working day · 09:00–16:00 CET / 09:00–17:00 CEST
+engagement: Full-time via EOR (Deel, Remote, Oyster) or B2B contract, invoiced monthly · No visa sponsorship needed
+available_from: Available now
+focus: Backend or full-stack · TypeScript, NestJS, Ruby on Rails, PostgreSQL
+background: Professional software engineer since Jul 2026 · Building and running my own production apps since 2023 · 10 years in process and R&D engineering before that
+cross_border: 5 years leading product development with teams in Germany and the US
+languages: Mandarin (native) · English (professional working) · Japanese (basic)
+best_fit: B2B SaaS, developer tools, manufacturing, climate & materials, health and pet care · Teams of ~5–50 · Not considering gambling or crypto
 resume_url: https://yuhruh.github.io/resume.pdf
 email: yuhruhgrape@gmail.com
 lang: en

@@ -8,7 +8,7 @@
 
 - where: At work · Type safety
   title: One schema, three platforms
-  text: Built a TypeScript code-generation pipeline that emits Swift and Kotlin from one schema, replacing duplicated hand-written code across web, iOS and Android.
+  text: Built a TypeScript code-generation pipeline that emits Swift and Kotlin from one schema, replacing hand-maintained type definitions across web, iOS and Android.
 
 - where: Household Tracker · Reliability
   title: Exactly one reminder a day, even when the job runs twice

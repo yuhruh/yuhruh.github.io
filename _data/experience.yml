@@ -3,21 +3,21 @@
 # (see the confidentiality clause in the contractor agreement).
 - role: Full-Stack Software Engineer
   org: Early-stage US startup
-  note: Independent Contractor, Remote
+  note: Independent contractor, remote
   period: 2026.07 — Present
-  tagline: Production app on web, iOS and Android
+  tagline: ~20–50 person team · Consumer app on web, iOS and Android · Joined mid-project
   stack: [TypeScript, NestJS, PostgreSQL, React, React Native]
   points:
-    - lead: API and data model
-      text: Design NestJS REST endpoints and PostgreSQL schema changes. Merged business rules that had drifted apart across clients into one server-side resolver, so API, web and mobile enforce the same rules; integrated in-app purchases on iOS and Android.
+    - lead: Backend & data model
+      text: Design NestJS REST endpoints and PostgreSQL schema changes. Consolidated business rules that had drifted apart across clients into one server-side resolver, so API, web and mobile enforce the same logic. Integrated in-app purchases on iOS and Android.
     - lead: Type-safe contracts
-      text: Built a TypeScript code-generation pipeline that emits Swift and Kotlin from one schema, replacing duplicated hand-written code; moved hard-coded styling onto shared design tokens for light / dark theming.
+      text: Built a TypeScript code-generation pipeline that emits Swift and Kotlin from one schema, replacing hand-maintained type definitions across three platforms. Moved hard-coded styling onto shared design tokens for light and dark themes.
     - lead: Integration reliability
-      text: Added per-device delivery receipts to push notifications; changed webhook and inbound-email handlers that reported success while dropping data so they fail loudly instead.
+      text: Added per-device delivery receipts to push notifications. Reworked webhook and inbound-email handlers that reported success while dropping data, so failures now surface instead of disappearing.
     - lead: Production debugging
-      text: Own QA-reported bugs from root cause to tested builds on all three platforms in a codebase I joined mid-project, including time-zone bugs caused by computing weeks in UTC.
-    - lead: Delivery ownership
-      text: I approve every root-cause write-up and plan, review every diff, and verify on web, iOS and Android before a PR goes up. AI agents (Claude Code) do the first draft in isolated git worktrees on a self-hosted server, so several tickets move in parallel.
+      text: Own QA-reported bugs end to end — root cause, fix, tested builds on all three platforms — including time-zone bugs caused by computing weeks in UTC.
+    - lead: How I work
+      text: I write the root-cause analysis and plan, review every diff, and verify on web, iOS and Android before opening a PR. I use AI agents (Claude Code) to draft changes in parallel, which lets me move several tickets at once without lowering the review bar.
 
 - role: Software Engineering Training & Independent Product Development
   note: Full-time career transition, Taiwan
