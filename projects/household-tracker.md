@@ -16,31 +16,44 @@ arrive on their own and a reminder that each person actually sees.
 
 ## Architecture
 
-<div class="diagram">
-<svg viewBox="0 0 760 250" role="img" aria-label="Architecture: a utility gas site, the Gmail API, and barcodes, PDFs and CSV files feed a Rails 8.1 app on Railway with Solid Queue jobs and PostgreSQL. The app sends daily digests by Web Push, email and in-app inbox, sends restock alerts, and makes encrypted and Google Drive backups.">
-  <defs><marker id="ah-ht" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="d-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
-  <rect class="d-box" x="10" y="30" width="150" height="46" rx="8"/><text x="22" y="50">Utility gas site</text><text class="d-muted" x="22" y="66">daily sync job</text>
-  <rect class="d-box" x="10" y="98" width="150" height="46" rx="8"/><text x="22" y="118">Gmail API</text><text class="d-muted" x="22" y="134">signed e-bills only</text>
-  <rect class="d-box" x="10" y="166" width="150" height="46" rx="8"/><text x="22" y="186">Barcodes · PDFs</text><text class="d-muted" x="22" y="202">e-invoice QR, CSV</text>
-  <rect class="d-core" x="230" y="44" width="250" height="154" rx="10"/>
-  <text x="246" y="68">Rails 8.1 on Railway</text>
-  <text class="d-muted" x="246" y="88">Hotwire UI · PWA</text>
-  <rect class="d-box" x="246" y="102" width="218" height="38" rx="6"/><text x="258" y="125">Solid Queue (inside Puma)</text>
-  <rect class="d-box" x="246" y="148" width="218" height="38" rx="6"/><text x="258" y="171">PostgreSQL · unique-index locks</text>
-  <rect class="d-box" x="560" y="30" width="190" height="46" rx="8"/><text x="572" y="50">Daily digest</text><text class="d-muted" x="572" y="66">Web Push · email · inbox</text>
-  <rect class="d-box" x="560" y="98" width="190" height="46" rx="8"/><text x="572" y="118">Restock alerts</text><text class="d-muted" x="572" y="134">run-out forecasts</text>
-  <rect class="d-box" x="560" y="166" width="190" height="46" rx="8"/><text x="572" y="186">Backups</text><text class="d-muted" x="572" y="202">encrypted + Google Drive</text>
-  <path class="d-edge" d="M160 53 H228" marker-end="url(#ah-ht)"/>
-  <path class="d-edge" d="M160 121 H228" marker-end="url(#ah-ht)"/>
-  <path class="d-edge" d="M160 189 H228" marker-end="url(#ah-ht)"/>
-  <path class="d-edge" d="M480 80 L558 53" marker-end="url(#ah-ht)"/>
-  <path class="d-edge" d="M480 121 H558" marker-end="url(#ah-ht)"/>
-  <path class="d-edge" d="M480 167 L558 189" marker-end="url(#ah-ht)"/>
-</svg>
-</div>
-
 One Rails 8.1 monolith on Railway with one PostgreSQL database. Solid Queue runs inside Puma, and its
 tables live in the same database, so there is no Redis and no separate worker service to run.
+
+### System architecture & data flow
+
+<div class="diagram">
+<svg viewBox="0 0 760 286" role="img" aria-label="System architecture and data flow. Input sources: the utility gas site, pulled by a daily job; the Gmail API, polled for signed e-bills; and manual barcode, QR, PDF or CSV entry. All feed one Rails 8.1 app running in a single Puma process on Railway, which holds the business logic, validation, bill matching and authentication, uses Hotwire, Web Push and API integrations, and runs Solid Queue inside Puma for background jobs and the recurring schedule. The app reads and writes one PostgreSQL database that also holds the Solid Queue tables. Outputs and operations: Web Push digests and owner alerts, email digests and restock alerts, and backups as an encrypted dump plus Google Drive.">
+  <defs><marker id="ah-ht" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+  <text class="d-label" x="10" y="14">INPUT SOURCES</text>
+  <text class="d-label" x="580" y="14">OUTPUTS &amp; OPERATIONS</text>
+  <rect class="d-box" x="10" y="30" width="170" height="46" rx="8"/><text x="22" y="50">Utility gas site</text><text class="d-muted" x="22" y="66">pulled by a daily job</text>
+  <rect class="d-box" x="10" y="96" width="170" height="46" rx="8"/><text x="22" y="116">Gmail API</text><text class="d-muted" x="22" y="132">signed e-bills, polled</text>
+  <rect class="d-box" x="10" y="162" width="170" height="46" rx="8"/><text x="22" y="182">Manual entry</text><text class="d-muted" x="22" y="198">barcode · QR · PDF · CSV</text>
+  <rect class="d-core" x="226" y="24" width="308" height="184" rx="10"/>
+  <text x="242" y="46">Rails 8.1 · one Puma process</text>
+  <text class="d-muted" x="242" y="62">bill matching · validation · auth</text>
+  <rect class="d-box" x="242" y="74" width="68" height="26" rx="5"/><text x="251" y="91">Hotwire</text>
+  <rect class="d-box" x="316" y="74" width="76" height="26" rx="5"/><text x="325" y="91">Web Push</text>
+  <rect class="d-box" x="398" y="74" width="120" height="26" rx="5"/><text x="404" y="91">API integrations</text>
+  <rect class="d-box" x="242" y="114" width="276" height="80" rx="6"/>
+  <text x="254" y="136">Solid Queue (inside Puma)</text>
+  <text class="d-muted" x="254" y="153">background jobs · recurring schedule</text>
+  <text class="d-muted" x="254" y="169">gas sync · mail poll · digests</text>
+  <text class="d-muted" x="254" y="185">backups · restock alerts</text>
+  <rect class="d-box" x="226" y="232" width="308" height="46" rx="8"/><text x="242" y="252">PostgreSQL · one database</text><text class="d-muted" x="242" y="268">app data + Solid Queue tables</text>
+  <rect class="d-box" x="580" y="30" width="170" height="46" rx="8"/><text x="592" y="50">Web Push</text><text class="d-muted" x="592" y="66">digest · owner alerts</text>
+  <rect class="d-box" x="580" y="96" width="170" height="46" rx="8"/><text x="592" y="116">Email</text><text class="d-muted" x="592" y="132">digest · restock alerts</text>
+  <rect class="d-box" x="580" y="162" width="170" height="46" rx="8"/><text x="592" y="182">Backups</text><text class="d-muted" x="592" y="198">encrypted dump · Drive</text>
+  <path class="d-edge" d="M180 53 H224" marker-end="url(#ah-ht)"/>
+  <path class="d-edge" d="M180 119 H224" marker-end="url(#ah-ht)"/>
+  <path class="d-edge" d="M180 185 H224" marker-end="url(#ah-ht)"/>
+  <path class="d-edge" d="M380 210 V230" marker-start="url(#ah-ht)" marker-end="url(#ah-ht)"/>
+  <path class="d-edge" d="M534 53 H578" marker-end="url(#ah-ht)"/>
+  <path class="d-edge" d="M534 119 H578" marker-end="url(#ah-ht)"/>
+  <path class="d-edge" d="M534 185 H578" marker-end="url(#ah-ht)"/>
+</svg>
+</div>
+<p class="diagram-note">Arrows show data flow. Solid Queue runs inside the Puma process; it is not a separate service.</p>
 
 ## Engineering challenges
 

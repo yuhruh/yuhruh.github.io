@@ -363,6 +363,8 @@ p { margin: 0 0 0.9em; }
 .diagram .d-core { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
 .diagram .d-edge { stroke: var(--muted); stroke-width: 1.2; fill: none; }
 .diagram .d-arrow { fill: var(--muted); }
+.diagram .d-label { fill: var(--muted); font-size: 10px; letter-spacing: 0.08em; }
+.diagram-note { margin: -8px 0 18px; font-size: 0.88rem; color: var(--muted); }
 .table-wrap { overflow-x: auto; margin: 18px 0; }
 .table-wrap table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.92rem; }
 .table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }

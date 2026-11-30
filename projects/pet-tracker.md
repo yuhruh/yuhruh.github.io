@@ -17,33 +17,45 @@ ran out.
 
 ## Architecture
 
-<div class="diagram">
-<svg viewBox="0 0 760 270" role="img" aria-label="Architecture: web browsers, the PWA and a Hotwire Native Android app all load the same server-rendered Rails 8.1 app. Turbo Streams over Solid Cable push live updates. Solid Queue jobs send reminders through Firebase, LINE or email, run a monthly price check against BigGo and PChome, and make Google Drive backups. Gemini reads health-checkup photos. Everything is stored in PostgreSQL.">
-  <defs><marker id="ah-pt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="d-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
-  <rect class="d-box" x="10" y="50" width="150" height="46" rx="8"/><text x="22" y="70">Browser · PWA</text><text class="d-muted" x="22" y="86">desktop and mobile</text>
-  <rect class="d-box" x="10" y="150" width="150" height="46" rx="8"/><text x="22" y="170">Android app</text><text class="d-muted" x="22" y="186">Hotwire Native (Kotlin)</text>
-  <rect class="d-core" x="230" y="30" width="270" height="210" rx="10"/>
-  <text x="246" y="54">Rails 8.1 monolith</text>
-  <text class="d-muted" x="246" y="72">same HTML for every client</text>
-  <rect class="d-box" x="246" y="84" width="238" height="38" rx="6"/><text x="258" y="107">One household role policy</text>
-  <rect class="d-box" x="246" y="130" width="238" height="38" rx="6"/><text x="258" y="153">Turbo Streams · Solid Queue</text>
-  <rect class="d-box" x="246" y="176" width="238" height="38" rx="6"/><text x="258" y="199">PostgreSQL (no Redis)</text>
-  <rect class="d-box" x="580" y="14" width="170" height="46" rx="8"/><text x="592" y="34">Reminders</text><text class="d-muted" x="592" y="50">Firebase → LINE → email</text>
-  <rect class="d-box" x="580" y="76" width="170" height="46" rx="8"/><text x="592" y="96">Gemini vision</text><text class="d-muted" x="592" y="112">checkup photo → record</text>
-  <rect class="d-box" x="580" y="138" width="170" height="46" rx="8"/><text x="592" y="158">BigGo · PChome</text><text class="d-muted" x="592" y="174">monthly price check</text>
-  <rect class="d-box" x="580" y="200" width="170" height="46" rx="8"/><text x="592" y="220">Google Drive</text><text class="d-muted" x="592" y="236">daily backups</text>
-  <path class="d-edge" d="M160 73 H228" marker-end="url(#ah-pt)"/>
-  <path class="d-edge" d="M160 173 H228" marker-end="url(#ah-pt)"/>
-  <path class="d-edge" d="M500 60 L578 37" marker-end="url(#ah-pt)"/>
-  <path class="d-edge" d="M500 105 L578 99" marker-end="url(#ah-pt)"/>
-  <path class="d-edge" d="M500 160 L578 161" marker-end="url(#ah-pt)"/>
-  <path class="d-edge" d="M500 205 L578 223" marker-end="url(#ah-pt)"/>
-</svg>
-</div>
-
 A server-rendered Rails monolith with Hotwire. The same HTML serves desktop browsers, the installable
 PWA and an Android app built on Hotwire Native, which gets a `:native` view variant. Background jobs,
 caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid Cache and Solid Cable.
+
+### System architecture & data flow
+
+<div class="diagram">
+<svg viewBox="0 0 760 300" role="img" aria-label="System architecture and data flow. Clients: web browsers and the PWA, and an Android app built on Hotwire Native, exchange HTML with one Rails 8.1 app on Puma, which uses Hotwire, one household role policy and Turbo Streams for live updates. Solid Queue runs reminders at each household's local time, the monthly price check and daily Drive backups. Everything is stored in one PostgreSQL instance that serves the primary, cache, queue and cable roles. Outside services: Gemini vision, called during the upload request; reminders through Firebase, then LINE, then email; BigGo and PChome for the monthly price check; and Google Drive for daily backups.">
+  <defs><marker id="ah-pt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+  <text class="d-label" x="10" y="14">CLIENTS</text>
+  <text class="d-label" x="580" y="14">OUTSIDE SERVICES</text>
+  <rect class="d-box" x="10" y="50" width="170" height="46" rx="8"/><text x="22" y="70">Browser · PWA</text><text class="d-muted" x="22" y="86">desktop and mobile</text>
+  <rect class="d-box" x="10" y="146" width="170" height="46" rx="8"/><text x="22" y="166">Android app</text><text class="d-muted" x="22" y="182">Hotwire Native (Kotlin)</text>
+  <rect class="d-core" x="226" y="24" width="308" height="194" rx="10"/>
+  <text x="242" y="46">Rails 8.1 · Puma</text>
+  <text class="d-muted" x="242" y="62">same HTML for web, PWA, Android</text>
+  <rect class="d-box" x="242" y="74" width="68" height="26" rx="5"/><text x="251" y="91">Hotwire</text>
+  <rect class="d-box" x="316" y="74" width="94" height="26" rx="5"/><text x="325" y="91">Role policy</text>
+  <rect class="d-box" x="416" y="74" width="102" height="26" rx="5"/><text x="424" y="91">Turbo Streams</text>
+  <rect class="d-box" x="242" y="114" width="276" height="90" rx="6"/>
+  <text x="254" y="136">Solid Queue</text>
+  <text class="d-muted" x="254" y="154">reminders at local time</text>
+  <text class="d-muted" x="254" y="170">monthly price check</text>
+  <text class="d-muted" x="254" y="186">daily Drive backups</text>
+  <rect class="d-box" x="226" y="242" width="308" height="50" rx="8"/><text x="242" y="263">PostgreSQL · one instance</text><text class="d-muted" x="242" y="280">primary · cache · queue · cable</text>
+  <rect class="d-box" x="580" y="24" width="170" height="44" rx="8"/><text x="592" y="43">Gemini vision</text><text class="d-muted" x="592" y="59">called in the request</text>
+  <rect class="d-box" x="580" y="80" width="170" height="44" rx="8"/><text x="592" y="99">Reminders</text><text class="d-muted" x="592" y="115">FCM → LINE → email</text>
+  <rect class="d-box" x="580" y="136" width="170" height="44" rx="8"/><text x="592" y="155">BigGo · PChome</text><text class="d-muted" x="592" y="171">monthly price check</text>
+  <rect class="d-box" x="580" y="192" width="170" height="44" rx="8"/><text x="592" y="211">Google Drive</text><text class="d-muted" x="592" y="227">daily backups</text>
+  <path class="d-edge" d="M182 73 H224" marker-start="url(#ah-pt)" marker-end="url(#ah-pt)"/>
+  <path class="d-edge" d="M182 169 H224" marker-start="url(#ah-pt)" marker-end="url(#ah-pt)"/>
+  <path class="d-edge" d="M380 220 V240" marker-start="url(#ah-pt)" marker-end="url(#ah-pt)"/>
+  <path class="d-edge" d="M536 46 H578" marker-start="url(#ah-pt)" marker-end="url(#ah-pt)"/>
+  <path class="d-edge" d="M534 102 H578" marker-end="url(#ah-pt)"/>
+  <path class="d-edge" d="M536 158 H578" marker-start="url(#ah-pt)" marker-end="url(#ah-pt)"/>
+  <path class="d-edge" d="M534 214 H578" marker-end="url(#ah-pt)"/>
+</svg>
+</div>
+<p class="diagram-note">Arrows show data flow. Gemini is called during the photo upload request; reminders, the price check and backups run as Solid Queue jobs.</p>
 
 ## Engineering challenges
 
