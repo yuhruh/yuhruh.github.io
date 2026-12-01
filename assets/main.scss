@@ -365,6 +365,13 @@ p { margin: 0 0 0.9em; }
 .diagram .d-arrow { fill: var(--muted); }
 .diagram .d-label { fill: var(--muted); font-size: 10px; letter-spacing: 0.08em; }
 .diagram-note { margin: -8px 0 18px; font-size: 0.88rem; color: var(--muted); }
+.diagram .d-boundary { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+.diagram .d-edge-label { fill: var(--muted); font-size: 10px; }
+.diagram-details { margin: 8px 0 18px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+.diagram-details > summary { cursor: pointer; padding: 10px 0; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.diagram-details > summary:hover { color: var(--ink); }
+.diagram-details[open] > summary { border-bottom: 1px solid var(--line); }
+.diagram-details .diagram-note { margin-top: -8px; }
 .table-wrap { overflow-x: auto; margin: 18px 0; }
 .table-wrap table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.92rem; }
 .table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }

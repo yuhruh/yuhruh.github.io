@@ -17,12 +17,37 @@ ran out.
 
 ## Architecture
 
+<div class="diagram">
+<svg viewBox="0 0 760 366" role="img" aria-label="Simplified system architecture. Clients, a web browser or PWA and an Android app built on Hotwire Native, talk to the Rails backend over HTTPS and a WebSocket for live Turbo Streams updates. The Rails backend, Solid Queue and background jobs run in one Rails 8.1 app. The Rails backend reads and writes PostgreSQL, which serves the primary, cache, queue and cable roles, calls Gemini vision during the upload request, and enqueues jobs into Solid Queue, which polls PostgreSQL. Solid Queue runs background jobs, which call external APIs (BigGo, PChome, Google Drive) and send notifications through FCM, then LINE, then email.">
+  <defs><marker id="ah-ps" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+  <text class="d-label" x="172" y="16">RAILS 8.1 APP</text>
+  <rect class="d-boundary" x="168" y="24" width="212" height="262" rx="10"/>
+  <rect class="d-box" x="10" y="40" width="112" height="62" rx="8"/><text x="22" y="60">Client</text><text class="d-muted" x="22" y="76">Web · PWA</text><text class="d-muted" x="22" y="90">Android app</text>
+  <rect class="d-core" x="184" y="40" width="180" height="56" rx="8"/><text x="196" y="62">Rails backend</text><text class="d-muted" x="196" y="78">roles · Turbo Streams</text>
+  <rect class="d-box" x="184" y="130" width="180" height="46" rx="8"/><text x="196" y="150">Solid Queue</text><text class="d-muted" x="196" y="166">local-time schedule</text>
+  <rect class="d-box" x="184" y="210" width="180" height="62" rx="8"/><text x="196" y="230">Background jobs</text><text class="d-muted" x="196" y="246">reminders · price check</text><text class="d-muted" x="196" y="260">Drive backups</text>
+  <rect class="d-box" x="560" y="40" width="190" height="62" rx="8"/><text x="572" y="60">PostgreSQL</text><text class="d-muted" x="572" y="76">primary · cache</text><text class="d-muted" x="572" y="90">queue · cable</text>
+  <rect class="d-box" x="560" y="210" width="190" height="62" rx="8"/><text x="572" y="230">External APIs</text><text class="d-muted" x="572" y="246">Gemini vision · Drive</text><text class="d-muted" x="572" y="260">BigGo · PChome</text>
+  <rect class="d-box" x="184" y="310" width="180" height="46" rx="8"/><text x="196" y="330">Notifications</text><text class="d-muted" x="196" y="346">FCM → LINE → email</text>
+  <path class="d-edge" d="M124 68 H182" marker-start="url(#ah-ps)" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="128" y="62">HTTPS</text><text class="d-edge-label" x="128" y="84">+ WS</text>
+  <path class="d-edge" d="M364 62 H558" marker-start="url(#ah-ps)" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="396" y="56">read / write</text>
+  <path class="d-edge" d="M364 86 H520 V224 H558" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="528" y="190">Gemini, in request</text>
+  <path class="d-edge" d="M274 96 V128" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="282" y="116">enqueue</text>
+  <path class="d-edge" d="M364 153 H655 V104" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="396" y="147">polls for jobs</text>
+  <path class="d-edge" d="M274 176 V208" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="282" y="196">runs</text>
+  <path class="d-edge" d="M364 252 H558" marker-start="url(#ah-ps)" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="396" y="246">scrape · upload</text>
+  <path class="d-edge" d="M274 272 V308" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="282" y="300">send</text>
+  <path class="d-edge" d="M184 333 H66 V104" marker-end="url(#ah-ps)"/><text class="d-edge-label" x="76" y="326">notify</text>
+</svg>
+</div>
+<p class="diagram-note">Gemini is called during the photo upload request; reminders, the price check and backups run as Solid Queue jobs.</p>
+
 A server-rendered Rails monolith with Hotwire. The same HTML serves desktop browsers, the installable
 PWA and an Android app built on Hotwire Native, which gets a `:native` view variant. Background jobs,
 caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid Cache and Solid Cable.
 
-### System architecture & data flow
-
+<details class="diagram-details">
+<summary>Full data flow: clients → app → outside services</summary>
 <div class="diagram">
 <svg viewBox="0 0 760 300" role="img" aria-label="System architecture and data flow. Clients: web browsers and the PWA, and an Android app built on Hotwire Native, exchange HTML with one Rails 8.1 app on Puma, which uses Hotwire, one household role policy and Turbo Streams for live updates. Solid Queue runs reminders at each household's local time, the monthly price check and daily Drive backups. Everything is stored in one PostgreSQL instance that serves the primary, cache, queue and cable roles. Outside services: Gemini vision, called during the upload request; reminders through Firebase, then LINE, then email; BigGo and PChome for the monthly price check; and Google Drive for daily backups.">
   <defs><marker id="ah-pt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
@@ -56,6 +81,7 @@ caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid C
 </svg>
 </div>
 <p class="diagram-note">Arrows show data flow. Gemini is called during the photo upload request; reminders, the price check and backups run as Solid Queue jobs.</p>
+</details>
 
 ## Engineering challenges
 

@@ -16,11 +16,35 @@ arrive on their own and a reminder that each person actually sees.
 
 ## Architecture
 
+<div class="diagram">
+<svg viewBox="0 0 760 366" role="img" aria-label="Simplified system architecture. The client, a PWA, talks HTTPS to the Rails backend. The Rails backend, Solid Queue and the background jobs all run in one Puma process on Railway. The Rails backend reads and writes PostgreSQL and enqueues jobs into Solid Queue, which polls PostgreSQL, where its queue tables live. Solid Queue runs background jobs, which call external APIs (Gmail, the utility gas site, Google Drive) and send Web Push notifications to the client.">
+  <defs><marker id="ah-hs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+  <text class="d-label" x="172" y="16">RAILWAY · ONE PUMA PROCESS</text>
+  <rect class="d-boundary" x="168" y="24" width="212" height="262" rx="10"/>
+  <rect class="d-box" x="10" y="40" width="112" height="56" rx="8"/><text x="22" y="62">Client</text><text class="d-muted" x="22" y="78">PWA · Hotwire</text>
+  <rect class="d-core" x="184" y="40" width="180" height="56" rx="8"/><text x="196" y="62">Rails backend</text><text class="d-muted" x="196" y="78">auth · bill matching</text>
+  <rect class="d-box" x="184" y="130" width="180" height="46" rx="8"/><text x="196" y="150">Solid Queue</text><text class="d-muted" x="196" y="166">recurring schedule</text>
+  <rect class="d-box" x="184" y="210" width="180" height="62" rx="8"/><text x="196" y="230">Background jobs</text><text class="d-muted" x="196" y="246">gas sync · mail poll</text><text class="d-muted" x="196" y="260">digests · backups</text>
+  <rect class="d-box" x="560" y="40" width="190" height="56" rx="8"/><text x="572" y="62">PostgreSQL</text><text class="d-muted" x="572" y="78">app data + queue tables</text>
+  <rect class="d-box" x="560" y="210" width="190" height="62" rx="8"/><text x="572" y="230">External APIs</text><text class="d-muted" x="572" y="246">Gmail · gas site</text><text class="d-muted" x="572" y="260">Google Drive</text>
+  <rect class="d-box" x="184" y="310" width="180" height="46" rx="8"/><text x="196" y="330">Web Push</text><text class="d-muted" x="196" y="346">digest · alerts (+ email)</text>
+  <path class="d-edge" d="M124 68 H182" marker-start="url(#ah-hs)" marker-end="url(#ah-hs)"/><text class="d-edge-label" x="128" y="62">HTTPS</text>
+  <path class="d-edge" d="M364 68 H558" marker-start="url(#ah-hs)" marker-end="url(#ah-hs)"/><text class="d-edge-label" x="396" y="62">read / write</text>
+  <path class="d-edge" d="M274 96 V128" marker-end="url(#ah-hs)"/><text class="d-edge-label" x="282" y="116">enqueue</text>
+  <path class="d-edge" d="M364 153 H655 V98" marker-end="url(#ah-hs)"/><text class="d-edge-label" x="396" y="147">polls for jobs</text>
+  <path class="d-edge" d="M274 176 V208" marker-end="url(#ah-hs)"/><text class="d-edge-label" x="282" y="196">runs</text>
+  <path class="d-edge" d="M364 241 H558" marker-start="url(#ah-hs)" marker-end="url(#ah-hs)"/><text class="d-edge-label" x="396" y="235">fetch · upload</text>
+  <path class="d-edge" d="M274 272 V308" marker-end="url(#ah-hs)"/><text class="d-edge-label" x="282" y="300">send</text>
+  <path class="d-edge" d="M184 333 H66 V98" marker-end="url(#ah-hs)"/><text class="d-edge-label" x="76" y="326">notify phone</text>
+</svg>
+</div>
+<p class="diagram-note">The dashed box is one Puma process; PostgreSQL runs as its own service.</p>
+
 One Rails 8.1 monolith on Railway with one PostgreSQL database. Solid Queue runs inside Puma, and its
 tables live in the same database, so there is no Redis and no separate worker service to run.
 
-### System architecture & data flow
-
+<details class="diagram-details">
+<summary>Full data flow: inputs → app → outputs</summary>
 <div class="diagram">
 <svg viewBox="0 0 760 286" role="img" aria-label="System architecture and data flow. Input sources: the utility gas site, pulled by a daily job; the Gmail API, polled for signed e-bills; and manual barcode, QR, PDF or CSV entry. All feed one Rails 8.1 app running in a single Puma process on Railway, which holds the business logic, validation, bill matching and authentication, uses Hotwire, Web Push and API integrations, and runs Solid Queue inside Puma for background jobs and the recurring schedule. The app reads and writes one PostgreSQL database that also holds the Solid Queue tables. Outputs and operations: Web Push digests and owner alerts, email digests and restock alerts, and backups as an encrypted dump plus Google Drive.">
   <defs><marker id="ah-ht" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
@@ -54,6 +78,7 @@ tables live in the same database, so there is no Redis and no separate worker se
 </svg>
 </div>
 <p class="diagram-note">Arrows show data flow. Solid Queue runs inside the Puma process; it is not a separate service.</p>
+</details>
 
 ## Engineering challenges
 
