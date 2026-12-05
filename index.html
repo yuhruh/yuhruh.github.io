@@ -151,6 +151,12 @@ layout: default
           </div>
         </header>
         <p>{{ c.kicker }}</p>
+        {%- if c.video %}
+        <video class="card-video" width="1600" height="900" controls playsinline muted preload="none" poster="{{ c.poster | relative_url }}" aria-label="{{ c.video_label | default: c.name }}">
+          <source src="{{ c.video | relative_url }}" type="video/mp4">
+          <a href="{{ c.video | relative_url }}">Watch the {{ c.name }} video</a>
+        </video>
+        {%- endif %}
         <ul class="bullets">
           {%- for pt in c.points %}
           <li><strong>{{ pt.lead }}:</strong> {{ pt.text }}</li>

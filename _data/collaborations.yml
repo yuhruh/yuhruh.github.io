@@ -1,21 +1,15 @@
 # Work in other people's codebases, shown as cards under "Collaborative work".
 # An entry with `draft: true` is not rendered; the section only appears once at least one entry is live.
 #
-# BEFORE removing `draft: true` from the lab entry:
-#   1. Get the repository owner's OK to describe the work publicly (the repo is private).
-#   2. Keep the lab, school and professor unnamed unless the owner agrees to naming them.
-#   3. Screenshots: demo data only, with no real member names, emails, safety sign-offs or
-#      research progress. Put them in /assets/images/lab/ and list them under `screenshots`.
-#      Suggested shots (desktop + phone, with English captions):
-#        - instruments: booking calendar and the "pick which booking this log is for" step
-#        - chemicals: sortable/filterable table with hazard labels and SDS link
-#        - event availability: "time slot × member" grid
-#        - before/after of one redesigned page
+# The lab entry is live with the repository owner's OK (2026-12-06). Keep the lab, school and
+# professor unnamed unless the owner agrees to naming them; the video shows demo data only.
 
 - name: Lab management system for a university research lab
-  draft: true
   role: Volunteer contributor
   year: 2026.11 — Present
+  video: /assets/videos/lab-redesign.mp4
+  poster: /assets/images/lab-redesign-poster.jpg
+  video_label: A 70-second before-and-after tour of the redesign, desktop and phone, with demo data
   kicker: >-
     The internal web app a chemistry research lab runs on: chemical and supply inventory, instrument
     booking, safety sign-offs, cleaning rotas and training. I work in the owner's codebase alongside them;
@@ -44,6 +38,3 @@
         11 feature-branch pull requests, then smaller rounds of commits to the shared repository, each
         round deployed by the owner.
   stack: [Google Apps Script, JavaScript, Google Sheets, PostgreSQL (Supabase), Vercel, SVG]
-  # screenshots:
-  #   - label: Instrument booking (demo data)
-  #     src: /assets/images/lab/instruments.png

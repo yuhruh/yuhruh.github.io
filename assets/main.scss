@@ -227,6 +227,12 @@ p { margin: 0 0 0.9em; }
 .card-year { color: var(--muted); margin: 4px 0 0; }
 .card-logo { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: #fff; }
 .card-body .tags { margin-top: auto; }
+/* landscape video inside a card body (collaborative work) */
+.card-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  margin: 4px 0 18px; border-radius: 10px; background: #0f1b2d;
+  box-shadow: 0 6px 20px rgba(16, 18, 24, 0.18);
+}
 .card-actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   margin: 16px 0 0; padding-top: 16px; border-top: 1px dashed var(--line);
