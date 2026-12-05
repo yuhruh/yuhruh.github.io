@@ -23,12 +23,9 @@ layout: default
       <li><span class="fact-label">Location</span>{{ site.location }}</li>
       <li><span class="fact-label">EU overlap</span>{{ site.eu_overlap }}</li>
       <li><span class="fact-label">Engagement</span>{{ site.engagement }}</li>
-      <li><span class="fact-label">Availability</span>{{ site.available_from }}</li>
       <li><span class="fact-label">Focus</span>{{ site.focus }}</li>
       <li><span class="fact-label">Background</span>{{ site.background }}</li>
-      <li><span class="fact-label">Cross-border work</span>{{ site.cross_border }}</li>
       <li><span class="fact-label">Languages</span>{{ site.languages }}</li>
-      <li><span class="fact-label">Best fit</span>{{ site.best_fit }}</li>
     </ul>
     <ul class="hero-links">
       <li><a class="btn btn-primary" href="{{ site.resume_url }}" target="_blank" rel="noopener">Résumé</a></li>
@@ -140,6 +137,39 @@ layout: default
     {%- endfor %}
   </div>
 
+  {%- assign collaborations = site.data.collaborations | where_exp: "c", "c.draft != true" %}
+  {%- if collaborations.size > 0 %}
+  <h3 class="subhead mono">Collaborative work</h3>
+  <div class="featured">
+    {%- for c in collaborations %}
+    <article class="card">
+      <div class="card-body">
+        <header class="card-head">
+          <div>
+            <h3 class="card-title">{{ c.name }}</h3>
+            <p class="card-year mono">{{ c.role }} · {{ c.year }}</p>
+          </div>
+        </header>
+        <p>{{ c.kicker }}</p>
+        <ul class="bullets">
+          {%- for pt in c.points %}
+          <li><strong>{{ pt.lead }}:</strong> {{ pt.text }}</li>
+          {%- endfor %}
+        </ul>
+        <ul class="tags" aria-label="Tech stack">
+          {%- for t in c.stack %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        {%- if c.screenshots %}
+        <div class="card-actions">
+          {%- for s in c.screenshots %}<a class="btn btn-sm" href="{{ s.src | relative_url }}" target="_blank" rel="noopener">{{ s.label }} ↗</a>{% endfor %}
+        </div>
+        {%- endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
   <h3 class="subhead mono">Earlier projects</h3>
   <ul class="rows">
     {%- for p in site.data.projects %}
@@ -230,7 +260,7 @@ layout: default
       <ul class="tags">
         <li>B2B SaaS</li><li>Developer tools</li><li>Manufacturing</li><li>Climate &amp; materials</li><li>Health &amp; pet care</li>
       </ul>
-      <p class="panel-note">Teams of roughly 5–50 that hire for ownership. My ten years in materials and process engineering are most useful where software meets factories, labs or physical products.</p>
+      <p class="panel-note">Teams of roughly 5–50 that hire for ownership. My ten years in materials and process engineering are most useful where software meets factories, labs or physical products. Not considering gambling or crypto.</p>
     </div>
   </div>
 </section>
