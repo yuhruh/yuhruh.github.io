@@ -27,18 +27,18 @@
     architecture: Rails monolith + job queue
     challenges: Duplicate bills, double sends
     decisions: 6 written ADRs
-    results: Daily use, ~740 tests
+    results: Daily use, ~765 tests
   metrics:
     - In daily use
-    - ~740 tests
+    - ~765 tests
     - zh-TW / EN
   points:
     - lead: Sheet to product
-      text: Shared ledgers with one-step bill entry by scanning a Taiwan bill's barcodes (or reading a bill PDF or photo), recurring bills that never duplicate, expense charts, and a preview-then-commit CSV import that is safe to re-run.
+      text: Shared ledgers with one-step bill entry by scanning a Taiwan bill's barcodes (or reading a bill PDF or photo), recurring bills that never duplicate, payments that record a card discount (LINE Points and similar), expense charts, and a preview-then-commit CSV import that is safe to re-run.
     - lead: Bills that fill themselves in
       text: A daily job syncs gas bills from the utility's site; electricity and water bills arrive as forwarded e-bill emails, read through the Gmail API only when the company signed them. Each bill is matched to its period, never added twice, and marked paid when the company says so.
     - lead: Supplies and run-out forecasts
-      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. A where-to-buy view ranks every brand and store by price per piece from past purchases.
+      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. A history groups each purchase with every use after it, and a where-to-buy view ranks every brand and store by price per piece from past purchases.
     - lead: Reliable reminders
       text: One daily digest per member in their own time zone, by Web Push, email and in-app inbox. Unique indexes act as locks so a double run never sends twice, and push counts as delivered only after the device confirms it.
     - lead: Operations and testing
@@ -62,7 +62,7 @@
       url: https://github.com/yuhruh/Pet_Feeding_Tracker_v4/blob/main/ARCHITECTURE.md
   case_study: /projects/pet-tracker/
   summary: >-
-    A Rails 8 pet-care app for households, on web, PWA and Android, in English, 繁體中文 and 日本語.
+    A Rails 8 pet-care app for cat and dog households, on web, PWA and Android, in English, 繁體中文 and 日本語.
   kicker: >-
     A multi-user app where owners, caregivers and viewers share one household, with live updates,
     reminders that fall back across channels, AI extraction of health records and a monthly price scraper.
@@ -82,7 +82,7 @@
     - lead: Collaboration
       text: Owners invite caregivers and share read-only links, with one role policy behind every permission. One-tap care logs appear live on everyone's page via Turbo Streams.
     - lead: Price scraping
-      text: Monthly Nokogiri scraper across two Taiwan shopping sites (BigGo HTML, PChome JSON API), ranking listings by NT$ per kg. Selectors survive hashed class names that change on redeploy; a changed layout is told apart from "no results" and raises an alert; requests are rate-limited and follow robots.txt; tested against saved HTML fixtures.
+      text: Monthly Nokogiri scraper across two Taiwan shopping sites (BigGo HTML, PChome JSON API), ranking kibble for each pet's species (cat or dog) by NT$ per kg. Selectors survive hashed class names that change on redeploy; a changed layout is told apart from "no results" and raises an alert; requests are rate-limited and follow robots.txt; tested against saved HTML fixtures.
     - lead: Background work
       text: Care and weight reminders at each household's local time, with fallback from Android push (Firebase) to LINE to email, plus daily Google Drive backups at each owner's chosen hour.
     - lead: Unstructured to structured
