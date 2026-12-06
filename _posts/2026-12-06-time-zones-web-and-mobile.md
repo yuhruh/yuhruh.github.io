@@ -261,16 +261,23 @@ assert_equal "email", run_at(at(@weighed_on + 14, 9, 0))
 
 - **Store instants, not wall-clock pieces.** One UTC timestamp, converted at the edge. A date and a
   time of day stored apart need a zone and a date to make sense again, and they'll get the wrong one.
+  ([§2](#2-a-time-of-day-without-a-date))
 - **Schedule in UTC, decide in local time.** Run often and ask each person's clock, instead of
   trying to fire at "9am" on a server that has no idea whose 9am you mean.
+  ([§1](#1-the-servers-clock-is-nobodys-clock))
 - **Name the zone in every "today".** `Date.current` in a multi-user app is a question without a
   subject. Write whose today it is.
+  ([§1](#1-the-servers-clock-is-nobodys-clock), [§5](#5-whose-today), [§6](#6-tests-that-only-fail-before-8am))
 - **Use one conversion everywhere.** Display, sorting, exports and stock counts should all go through
   the same offset, or they'll disagree in exactly the zones you don't live in.
+  ([§2](#2-a-time-of-day-without-a-date), [§5](#5-whose-today))
 - **Treat time zones as input.** Validate them, and keep them out of SQL strings.
+  ([§3](#3-a-time-zone-is-user-input))
 - **Carry context explicitly across WebView ↔ browser hops.** Sessions and cookies don't cross.
+  ([§4](#4-where-does-the-phones-zone-come-from))
 - **Test at the edges, in a zone that isn't yours.** Two records either side of UTC midnight, a zone
   with daylight saving time, and a date where local and UTC disagree.
+  ([§2](#2-a-time-of-day-without-a-date), [§6](#6-tests-that-only-fail-before-8am))
 
 The code is in the [Pet Tracker repository](https://github.com/yuhruh/Pet_Feeding_Tracker_v4), and
 its [architecture document](https://github.com/yuhruh/Pet_Feeding_Tracker_v4/blob/main/ARCHITECTURE.md)
