@@ -196,16 +196,39 @@ caregiver and a viewer can each have their own zone. I settled on two rules:
 - **Reminders wait for 9am in each person's own zone.** The *due date* is the household's, but
   *when to bother someone* is theirs.
 
-Even with one zone, midnight caused trouble. The Today timeline showed taps from today only.
-Caregivers can change or delete their own records for 24 hours, but a tap at 23:50 disappeared
-from the page ten minutes later, so the next morning there was nothing to change. The timeline now
-shows the **last 24 hours**, with last night's entries as "yesterday 23:50". The status rows ("Fed
-08:12 by Mom") still talk about today. A calendar day and a rolling window are different questions,
-and each screen should pick the one its users mean.
+Even with everyone in one zone, midnight caused trouble. The Today page lists recent care taps
+("Mom fed Aji", "litter cleaned"), and a caregiver may change or delete their own record for 24
+hours, for example to fix a wrong tap. But the list showed only records from *today*:
 
-Exports had the same blind spot. The CSV of feedings, also used for the daily backups, wrote
-`feed_time` in UTC until I passed the user's zone into it. A backup you can't read at a glance isn't
-much of a backup.
+1. At 23:50, Mom taps "fed" by mistake.
+2. At 00:00 a new day starts. The record is no longer "today", so it drops off the page.
+3. The next morning she wants to delete it. She's still inside her 24 hours, but there's nothing
+   on the page to tap.
+
+The rule said "24 hours" and the page said "today", and the two didn't match. The timeline now shows
+the **last 24 hours**, so in the morning the mistake is still there, labelled "yesterday 23:50".
+The summary rows at the top ("Fed 08:12 by Mom", "Not fed yet today") still mean today, because
+"has the cat eaten today?" really is a calendar-day question. "Today" resets at midnight; "the last
+24 hours" never does. They answer different questions, so each screen should pick the one its users
+mean.
+
+Exports had a plainer version of the same blind spot. You can download a cat's feedings as a CSV,
+and the daily backups use the same file. It wrote `feed_time` exactly as stored, in UTC. For someone
+in Taipei (UTC+8):
+
+<div class="table-wrap" markdown="1">
+
+| Meal      | In the app | In the CSV |
+| --------- | ---------- | ---------- |
+| Breakfast | 08:00      | 00:00      |
+| Dinner    | 19:30      | 11:30      |
+
+</div>
+
+Every row was eight hours off from what the app showed. The export now takes the user's zone and
+writes the same times you see on screen. If you open your backup and it says the cat ate at
+midnight, you can't trust it without doing time-zone math in your head, and a backup you can't read
+at a glance isn't much of a backup.
 
 ## 6. Tests that only fail before 8am
 
