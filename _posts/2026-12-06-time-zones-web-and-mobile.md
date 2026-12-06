@@ -117,9 +117,10 @@ date has no time zone that's right all year, so I don't store new data that way.
 
 ## 3. A time zone is user input
 
-The PostgreSQL version of that sort key once looked like this:
+Until September 2026, the PostgreSQL version of that sort key looked like this:
 
 ```ruby
+# Before: the user's time zone text goes straight into the SQL
 "... date DESC, feed_time DESC, (feed_time AT TIME ZONE 'UTC' AT TIME ZONE '#{Current.user.timezone}') DESC"
 ```
 
@@ -132,6 +133,18 @@ There are two fixes, and either one alone would have been enough:
   changes, not only when the account is created.
 - **Keep it out of SQL.** The integer offset above means the zone's name never reaches the query
   string. `Integer(...)` raises if anything else ever sneaks in.
+
+The controller today still builds the sort with `#{...}`, but what it inserts is no longer the user's
+text:
+
+```ruby
+# After: only the SQL that local_feed_time_sql builds from an integer offset
+order_sql = "CASE WHEN come_back_to_eat = '' OR left_amount IS NULL THEN 0 ELSE 1 END ASC, " \
+            "date DESC, #{Tracker.local_feed_time_sql(Current.user.timezone)} DESC"
+```
+
+For a user in Taipei, that inserts `(feed_time + INTERVAL '28800 seconds')` on PostgreSQL. Whatever
+is stored as the time zone, the query only ever sees a number.
 
 ## 4. Where does the phone's zone come from?
 
