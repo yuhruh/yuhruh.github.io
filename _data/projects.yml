@@ -8,7 +8,10 @@
   poster: /assets/images/household-intro-poster.jpg
   video_label: A 100-second walkthrough of Household Tracker on a phone
   live: https://household-tracker.up.railway.app
-  live_label: Live app (invite-only)
+  live_label: Live app (try the demo)
+  # A shared demo account with made-up data (web: bin/rails demo:create resets it and prints a new password)
+  demo_email: demo@example.com
+  demo_password: JFhKym4aj4Cv
   source: https://github.com/yuhruh/HouseHold_Notification
   ci_badge: https://github.com/yuhruh/HouseHold_Notification/actions/workflows/ci.yml/badge.svg
   ci_url: https://github.com/yuhruh/HouseHold_Notification/actions/workflows/ci.yml

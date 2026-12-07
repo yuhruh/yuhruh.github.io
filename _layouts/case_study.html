@@ -43,7 +43,23 @@ layout: default
         <source src="{{ p.video | relative_url }}" type="video/mp4">
         <a href="{{ p.video | relative_url }}">Watch the {{ p.name }} walkthrough</a>
       </video>
+      {%- if p.demo_email %}
+      <p>{{ p.video_label }}.</p>
+      {%- else %}
       <p>{{ p.video_label }}. The live app is invite-only because it holds my family's real data. I can walk you through it on a call.</p>
+      {%- endif %}
+    </div>
+    {%- endif %}
+
+    {%- if p.demo_email %}
+    <h2 id="try-it">Try it</h2>
+    <div class="cs-try">
+      <p>Sign in to the <a href="{{ p.live }}" target="_blank" rel="noopener">live app</a> with the demo account, no sign-up needed. It's a sample household with made-up bills and supplies, separate from my family's data.</p>
+      <dl class="mono">
+        <dt>Email</dt><dd>{{ p.demo_email }}</dd>
+        <dt>Password</dt><dd>{{ p.demo_password }}</dd>
+      </dl>
+      <p class="cs-try-note">Other visitors share this account, so what you see may have been changed.</p>
     </div>
     {%- endif %}
 
