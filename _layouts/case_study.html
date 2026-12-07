@@ -54,7 +54,7 @@ layout: default
     {%- if p.demo_email %}
     <h2 id="try-it">Try it</h2>
     <div class="cs-try">
-      <p>Sign in to the <a href="{{ p.live }}" target="_blank" rel="noopener">live app</a> with the demo account, no sign-up needed. It's a sample household with made-up bills and supplies, separate from my family's data.</p>
+      <p>Sign in to the <a href="{{ p.live }}" target="_blank" rel="noopener">live app</a> with the demo account, no sign-up needed. It's {{ p.demo_data }}, separate from my family's data.</p>
       <dl class="mono">
         <dt>Email</dt><dd>{{ p.demo_email }}</dd>
         <dt>Password</dt><dd>{{ p.demo_password }}</dd>

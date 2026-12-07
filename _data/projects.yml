@@ -12,6 +12,7 @@
   # A shared demo account with made-up data (web: bin/rails demo:create resets it and prints a new password)
   demo_email: demo@example.com
   demo_password: JFhKym4aj4Cv
+  demo_data: a sample household with made-up bills and supplies
   source: https://github.com/yuhruh/HouseHold_Notification
   ci_badge: https://github.com/yuhruh/HouseHold_Notification/actions/workflows/ci.yml/badge.svg
   ci_url: https://github.com/yuhruh/HouseHold_Notification/actions/workflows/ci.yml
@@ -56,7 +57,11 @@
   poster: /assets/images/pet-tracker-intro-poster.jpg
   video_label: An 85-second walkthrough of Pet Tracker on a phone
   live: https://pet-feeding-tracker-v4.up.railway.app
-  live_label: Live app (invite-only)
+  live_label: Live app (try the demo)
+  # A shared demo account (user #20) with a sample cat and made-up feedings
+  demo_email: demo@example.com
+  demo_password: PetDemo-uuAe2026
+  demo_data: a sample cat with two weeks of made-up feedings
   source: https://github.com/yuhruh/Pet_Feeding_Tracker_v4
   ci_badge: https://github.com/yuhruh/Pet_Feeding_Tracker_v4/actions/workflows/ci.yml/badge.svg
   ci_url: https://github.com/yuhruh/Pet_Feeding_Tracker_v4/actions/workflows/ci.yml
