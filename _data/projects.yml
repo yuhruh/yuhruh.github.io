@@ -43,7 +43,7 @@
     - lead: Bills that fill themselves in
       text: A daily job syncs gas bills from the utility's site; electricity and water bills arrive as forwarded e-bill emails, read through the Gmail API only when the company signed them. Each bill is matched to its period, never added twice, and marked paid when the company says so.
     - lead: Supplies and run-out forecasts
-      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. A history groups each purchase with every use after it, and a where-to-buy view ranks every brand and store by price per piece from past purchases.
+      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. A history groups each purchase with every use after it, where the latest use can be undone if it was tapped by mistake, and a where-to-buy view ranks every brand and store by price per piece from past purchases.
     - lead: Reliable reminders
       text: One daily digest per member in their own time zone, by Web Push, email and in-app inbox. Unique indexes act as locks so a double run never sends twice, and push counts as delivered only after the device confirms it.
     - lead: Operations and testing
