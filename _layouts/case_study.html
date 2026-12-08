@@ -59,7 +59,7 @@ layout: default
         <dt>Email</dt><dd>{{ p.demo_email }}</dd>
         <dt>Password</dt><dd>{{ p.demo_password }}</dd>
       </dl>
-      <p class="cs-try-note">Other visitors share this account, so what you see may have been changed.</p>
+      <p class="cs-try-note">Other visitors share this account, so what you see may have been changed. To keep it working for the next person, {{ p.demo_locked | default: "a few account actions" }} are locked and marked "Not in the demo"; everything else works.</p>
     </div>
     {%- endif %}
 

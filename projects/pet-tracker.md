@@ -96,6 +96,10 @@ caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid C
   requests are rate-limited and follow robots.txt, and tests run against saved HTML fixtures.
 - **Unstructured to structured.** Gemini vision reads varied health-checkup photos, and its output is
   validated as ActiveRecord records before anything is saved.
+- **A public login on a live app.** The demo account's password is published, so one visitor could
+  change it, delete the cat or sign everyone else out. A guard refuses those actions for the demo
+  account only, while adding, editing and deleting single records still works. Each refused action
+  stays on screen, greyed with a lock and "Not in the demo", in all three languages.
 
 ## Technical decisions
 
@@ -117,5 +121,5 @@ The full system design, including the security review and its open items, is in 
 ## Results
 
 - In daily use by my household.
-- About 700 tests, 61 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 730 tests, 61 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
 - Runs on web, as a PWA and as an Android app, in English, 繁體中文 and 日本語.

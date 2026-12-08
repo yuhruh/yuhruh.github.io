@@ -128,6 +128,7 @@ layout: default
         {%- endif %}
         <div class="card-actions">
           <a class="btn btn-sm btn-primary" href="{{ p.case_study | relative_url }}">Read the case study →</a>
+          {%- if p.demo_email %}<a class="btn btn-sm" href="{{ p.case_study | append: '#try-it' | relative_url }}">Try the demo</a>{% endif %}
           {%- if p.source %}<a class="btn btn-sm" href="{{ p.source }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
           {%- if p.ci_badge %}<a class="ci-badge" href="{{ p.ci_url }}" target="_blank" rel="noopener"><img src="{{ p.ci_badge }}" alt="{{ p.name }} CI status" height="20" loading="lazy"></a>{% endif %}
         </div>

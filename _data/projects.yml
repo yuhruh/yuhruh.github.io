@@ -13,6 +13,7 @@
   demo_email: demo@example.com
   demo_password: JFhKym4aj4Cv
   demo_data: a sample household with made-up bills and supplies
+  demo_locked: account settings, deleting the account or household, invitations, Google and Drive links, utility logins and photo uploads
   source: https://github.com/yuhruh/HouseHold_Notification
   ci_badge: https://github.com/yuhruh/HouseHold_Notification/actions/workflows/ci.yml/badge.svg
   ci_url: https://github.com/yuhruh/HouseHold_Notification/actions/workflows/ci.yml
@@ -31,10 +32,10 @@
     architecture: Rails monolith + job queue
     challenges: Duplicate bills, double sends
     decisions: 6 written ADRs
-    results: Daily use, ~765 tests
+    results: Daily use, ~790 tests
   metrics:
     - In daily use
-    - ~765 tests
+    - ~790 tests
     - zh-TW / EN
   points:
     - lead: Sheet to product
@@ -62,6 +63,7 @@
   demo_email: demo@example.com
   demo_password: PetDemo-uuAe2026
   demo_data: a sample cat with two weeks of made-up feedings
+  demo_locked: profile and sign-in settings, deleting the account, the cat or many records at once, invitations, share links and Drive backups
   source: https://github.com/yuhruh/Pet_Feeding_Tracker_v4
   ci_badge: https://github.com/yuhruh/Pet_Feeding_Tracker_v4/actions/workflows/ci.yml/badge.svg
   ci_url: https://github.com/yuhruh/Pet_Feeding_Tracker_v4/actions/workflows/ci.yml
@@ -80,10 +82,10 @@
     architecture: One HTML app for web, PWA and Android
     challenges: Roles, time zones, fragile sites
     decisions: Monolith, one role policy
-    results: Daily use, ~700 tests
+    results: Daily use, ~730 tests
   metrics:
     - In daily use
-    - ~700 tests (61 browser)
+    - ~730 tests (61 browser)
     - Web · PWA · Android
     - EN / zh-TW / JA
   points:

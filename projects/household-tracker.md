@@ -95,6 +95,10 @@ tables live in the same database, so there is no Redis and no separate worker se
 - **Backups that actually restore.** A pre-launch check found the image's `pg_dump` (15) couldn't
   dump Railway's PostgreSQL 18, so the backup job would have failed. The Dockerfile now pins the
   client to the server's major version.
+- **A public login on a live app.** The demo account's password is published, so anyone could change
+  it or delete the household and lock the next visitor out. A guard refuses those actions for the
+  demo account only, and each one stays on screen, greyed with a lock and "Not in the demo", so
+  visitors still see every feature. Its address takes no mail, so email and push are off for it.
 
 ## Technical decisions
 
@@ -116,6 +120,6 @@ Each decision is written up as an ADR in the repo.
 ## Results
 
 - Replaced the family sheet and is in daily use.
-- About 765 tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 790 tests, with Brakeman, RuboCop and dependency audits in CI.
 - Encrypted weekly database backups plus a Google Drive backup, and security-scan findings fixed as
   they come in.
