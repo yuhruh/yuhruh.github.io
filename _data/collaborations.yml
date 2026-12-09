@@ -1,19 +1,19 @@
 # Work in other people's codebases, shown as cards under "Collaborative work".
 # An entry with `draft: true` is not rendered; the section only appears once at least one entry is live.
 #
-# The lab entry is live with the repository owner's OK (2026-12-06). Keep the lab, school and
-# professor unnamed unless the owner agrees to naming them; the video shows demo data only.
+# The ICCLab entry is live with the repository owner's OK (2026-12-06); the owner also agreed to
+# naming ICCLab (2026-12-09). Keep the school and professor unnamed; the video shows demo data only.
 
-- name: Lab management system for a university research lab
+- name: ICCLab lab management system
   role: Volunteer contributor
   year: 2026.11 — Present
-  video: /assets/videos/lab-redesign.mp4
-  poster: /assets/images/lab-redesign-poster.jpg
-  video_label: A 70-second before-and-after tour of the redesign, desktop and phone, with demo data
+  video: /assets/videos/icclab-redesign.mp4
+  poster: /assets/images/icclab-redesign-poster.jpg
+  video_label: A two-minute before-and-after tour of 13 redesigned pages, desktop and phone, with demo data
   kicker: >-
-    The internal web app a chemistry research lab runs on: chemical and supply inventory, instrument
-    booking, safety sign-offs, cleaning rotas and training. I work in the owner's codebase alongside them;
-    the owner decides what ships and deploys each round.
+    The internal web app a university chemistry research lab runs on: chemical and supply inventory,
+    instrument booking, safety sign-offs, cleaning rotas, training and a member guide. I work in the
+    owner's codebase alongside them; the owner decides what ships and deploys each round.
   points:
     - lead: Workflow rules
       text: >-
@@ -26,15 +26,23 @@
         the Apps Script backend and the matching PostgreSQL (Supabase) schema, with backend tests.
     - lead: Desktop and phone redesign
       text: >-
-        Reworked about a dozen pages: list-and-detail layouts on desktop, tabs and a bottom tab bar on
-        phones, sortable and filterable tables for chemicals and supplies, and a "time slot × member" grid
-        that highlights when most people can attend.
-    - lead: Training content
+        13 pages and the header in one consistent style: list on the left and details on the right on
+        desktop, tabs and a bottom tab bar on phones. Sortable, Excel-style filtered tables for chemicals
+        and supplies; a home page that splits "to do" from news; a "time slot × member" grid that
+        highlights when most people can attend. The owner has since restyled three admin pages to match.
+    - lead: Member guide and training
       text: >-
-        Animated step-by-step SOP demos and learn-and-quiz content for a 33-module virtual-lab course.
-        My chemistry M.S. means I know these procedures from the bench side.
+        Rebuilt the member guide as topic cards, an orientation schedule board, a graduation roadmap with
+        self check-off, and "read the SOP, then sign" pages with search. Animated SOP demos and
+        learn-and-quiz content for a 33-module virtual-lab course; my chemistry M.S. means I know these
+        procedures from the bench side.
+    - lead: Under the hood
+      text: >-
+        Fixed a "google is not defined" crash on phones by merging the compatibility layer into the app,
+        made modules retry once when a stale cached copy fails to load, and pulled the stylesheet's colors
+        into shared variables with duplicate rules merged, pixel for pixel unchanged.
     - lead: How the work landed
       text: >-
-        11 feature-branch pull requests, then smaller rounds of commits to the shared repository, each
-        round deployed by the owner.
-  stack: [Google Apps Script, JavaScript, Google Sheets, PostgreSQL (Supabase), Vercel, SVG]
+        11 feature-branch pull requests, then about 40 commits straight to the shared repository in
+        smaller rounds, each round deployed by the owner.
+  stack: [Google Apps Script, JavaScript, CSS, Google Sheets, PostgreSQL (Supabase), Vercel, SVG]
