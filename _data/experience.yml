@@ -27,7 +27,7 @@
     - lead: Launch School
       text: Completed Launch School's mastery-based software engineering program.
     - lead: Two production apps
-      text: Designed, built and run Pet Tracker and Household Tracker (see Case studies), with about 1,480 tests covering bill parsing, recurring-bill generation, reminder de-duplication, access control, time zones and backups.
+      text: Designed, built and run Pet Tracker and Household Tracker (see Case studies), with about 1,520 tests covering bill parsing, recurring-bill generation, reminder de-duplication, access control, time zones and backups.
 
 - role: Global Process Engineer
   org: Isola Group
