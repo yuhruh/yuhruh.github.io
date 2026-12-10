@@ -13,19 +13,14 @@ layout: default
     <p class="hero-tagline">{{ site.tagline }}</p>
     <div class="hero-lede">
       <p>
-        I build TypeScript/NestJS and Ruby on Rails backends on PostgreSQL, currently for an early-stage US
-        startup shipping on web, iOS and Android. Before software, I spent ten years as a process and R&amp;D
-        engineer in electronic materials, working with teams in Taiwan, Germany and the US. Root-cause analysis
-        is still how I approach every bug.
+        TypeScript/NestJS and Rails backends on PostgreSQL, currently for an early-stage US startup on web,
+        iOS and Android, after ten years as a process and R&amp;D engineer.
       </p>
     </div>
-    <ul class="facts mono" aria-label="Quick facts">
-      <li><span class="fact-label">Location</span>{{ site.location }}</li>
-      <li><span class="fact-label">EU overlap</span>{{ site.eu_overlap }}</li>
-      <li><span class="fact-label">Engagement</span>{{ site.engagement }}</li>
-      <li><span class="fact-label">Focus</span>{{ site.focus }}</li>
-      <li><span class="fact-label">Background</span>{{ site.background }}</li>
-      <li><span class="fact-label">Languages</span>{{ site.languages }}</li>
+    <ul class="chips" aria-label="Location and terms">
+      {%- for c in site.hero_chips %}
+      <li><span aria-hidden="true">{{ c.icon }}</span> <strong>{{ c.strong }}</strong> {{ c.text }}</li>
+      {%- endfor %}
     </ul>
     <ul class="hero-links">
       <li><a class="btn btn-primary" href="{{ site.resume_url }}" target="_blank" rel="noopener">Résumé</a></li>
@@ -248,6 +243,12 @@ layout: default
       Away from the keyboard I read up on cat behavior 😼, do core workouts 💪 and practice yoga.
     </p>
   </div>
+  <ul class="facts mono" aria-label="More about me">
+    <li><span class="fact-label">Location</span>{{ site.location }}</li>
+    <li><span class="fact-label">Focus</span>{{ site.focus }}</li>
+    <li><span class="fact-label">Background</span>{{ site.background }}</li>
+    <li><span class="fact-label">Languages</span>{{ site.languages }}</li>
+  </ul>
 
   <div class="fit">
     <div class="panel">

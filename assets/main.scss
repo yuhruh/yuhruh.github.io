@@ -124,6 +124,14 @@ p { margin: 0 0 0.9em; }
 .facts li { display: flex; gap: 12px; }
 .fact-label { flex: none; width: 72px; color: var(--ink); }
 
+.chips { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  padding: 6px 12px; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; font-size: 0.88rem;
+}
+.chips strong { font-weight: 600; }
+.about + .facts { margin: 20px 0 0; }
+
 /* headline numbers */
 .stats {
   list-style: none; margin: 0 0 8px; padding: 0;
