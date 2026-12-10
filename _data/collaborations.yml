@@ -29,11 +29,13 @@
         13 pages and the header in one consistent style: list on the left and details on the right on
         desktop, tabs and a bottom tab bar on phones. Sortable, Excel-style filtered tables for chemicals
         and supplies; a home page that splits "to do" from news; a "time slot × member" grid that
-        highlights when most people can attend. The owner has since restyled three admin pages to match.
+        highlights when most people can attend. In English the header drops detail step by step until it
+        fits. The owner has since restyled three admin pages to match.
     - lead: Member guide and training
       text: >-
         Rebuilt the member guide as topic cards, an orientation schedule board, a graduation roadmap with
-        self check-off, and "read the SOP, then sign" pages with search. Animated SOP demos and
+        self check-off, "read the SOP, then sign" pages with search, tutorial cards for data analysis and
+        type cards for reports and forms. Animated SOP demos and
         learn-and-quiz content for a 33-module virtual-lab course; my chemistry M.S. means I know these
         procedures from the bench side.
     - lead: Under the hood

@@ -18,7 +18,7 @@
   status: merged
 
 - repo: abhigyanpatwari/GitNexus
-  title: Restore web chat history across page reloads
+  title: Restore web chat history across page reloads and repository switches (review passed, in the merge queue)
   url: https://github.com/abhigyanpatwari/GitNexus/pull/4152
   date: Nov 2026
   status: open
@@ -30,7 +30,7 @@
   status: open
 
 - repo: serpapi/serpapi-cpp
-  title: Fix README install steps and supported C++ versions
+  title: Fix README install steps and supported C++ versions; skip live API tests on fork PRs, where CI has no API key
   url: https://github.com/serpapi/serpapi-cpp/pull/8
   date: Nov 2026
   status: open
