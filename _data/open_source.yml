@@ -23,6 +23,12 @@
   date: Nov 2026
   status: open
 
+- repo: serpapi/serpapi-cpp
+  title: Rewrite the README's Docker section around the rake tasks CI runs (follow-up the maintainer asked for in #8)
+  url: https://github.com/serpapi/serpapi-cpp/pull/13
+  date: Dec 2026
+  status: open
+
 - repo: serpapi/serpapi-javascript
   title: Remove leftovers of the removed engine types from the docs
   url: https://github.com/serpapi/serpapi-javascript/pull/61
@@ -30,7 +36,7 @@
   status: open
 
 - repo: serpapi/serpapi-cpp
-  title: Fix README install steps and supported C++ versions; skip live API tests on fork PRs, where CI has no API key
+  title: Fix README install steps and supported C++ versions; skip live API tests on fork PRs, where CI has no API key (maintainer confirmed the changes)
   url: https://github.com/serpapi/serpapi-cpp/pull/8
   date: Nov 2026
   status: open
