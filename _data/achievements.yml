@@ -18,4 +18,4 @@
 
 - where: Own apps · Operations
   title: Two production apps, built and run solo
-  text: About 1,520 tests, security scans in CI, encrypted backups and Sentry alerts, for two Rails 8 apps my family uses every day.
+  text: About 1,530 tests, security scans in CI, encrypted backups and Sentry alerts, for two Rails 8 apps my family uses every day.

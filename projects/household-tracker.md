@@ -120,6 +120,6 @@ Each decision is written up as an ADR in the repo.
 ## Results
 
 - Replaced the family sheet and is in daily use.
-- About 790 tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 800 tests, with Brakeman, RuboCop and dependency audits in CI.
 - Encrypted weekly database backups plus a Google Drive backup, and security-scan findings fixed as
   they come in.
