@@ -99,6 +99,11 @@ tables live in the same database, so there is no Redis and no separate worker se
   it or delete the household and lock the next visitor out. A guard refuses those actions for the
   demo account only, and each one stays on screen, greyed with a lock and "Not in the demo", so
   visitors still see every feature. Its address takes no mail, so email and push are off for it.
+- **Fuel economy from partial data.** km/L only means something between two full tanks, so a
+  top-up's litres are carried into the next full tank, and a fill-up marked as following a missed one
+  starts a new run instead of inventing a number. A scanned gas-station e-invoice gives litres and
+  price, but the parser drops negative lines, so the discount is recovered as the item amounts minus
+  the invoice total.
 
 ## Technical decisions
 
@@ -120,6 +125,6 @@ Each decision is written up as an ADR in the repo.
 ## Results
 
 - Replaced the family sheet and is in daily use.
-- About 800 tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 820 tests, with Brakeman, RuboCop and dependency audits in CI.
 - Encrypted weekly database backups plus a Google Drive backup, and security-scan findings fixed as
   they come in.
