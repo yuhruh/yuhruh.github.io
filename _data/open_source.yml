@@ -59,12 +59,6 @@
   date: Nov 2026
   status: open
 
-- repo: rails/rails
-  title: Fix extended deterministic queries on encrypted attributes that also use normalizes
-  url: https://github.com/rails/rails/pull/58866
-  date: Sep 2026
-  status: open
-
 - repo: railsbridge/docs
   title: Add sites.yml for the zh locale
   url: https://github.com/railsbridge/docs/pull/710
