@@ -104,6 +104,11 @@ tables live in the same database, so there is no Redis and no separate worker se
   starts a new run instead of inventing a number. A scanned gas-station e-invoice gives litres and
   price, but the parser drops negative lines, so the discount is recovered as the item amounts minus
   the invoice total.
+- **Importing another app's backup.** Years of old fill-ups come from a Scooter Helper backup, a
+  SQLite file from someone's phone. It is opened read-only with its schema untrusted and only two
+  tables read. Before anything is saved, a check lists repeats, fill-ups that look like one already
+  logged, odometers going backwards and likely top-ups, and the whole import can be undone until one
+  of its fill-ups is edited. Tests build a made-up backup at run time.
 
 ## Technical decisions
 
@@ -125,6 +130,6 @@ Each decision is written up as an ADR in the repo.
 ## Results
 
 - Replaced the family sheet and is in daily use.
-- About 820 tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 930 tests, with Brakeman, RuboCop and dependency audits in CI.
 - Encrypted weekly database backups plus a Google Drive backup, and security-scan findings fixed as
   they come in.

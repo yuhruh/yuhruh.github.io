@@ -94,6 +94,11 @@ caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid C
 - **Shopping sites that change without notice.** The scraper's selectors survive hashed class names
   that change on every redeploy. A changed layout is told apart from "no results" and raises an alert,
   requests are rate-limited and follow robots.txt, and tests run against saved HTML fixtures.
+- **One great day shouldn't top the list.** Favorite foods were ranked by their latest best day, and
+  the meal score was computed in three places. Now one model callback scores every meal, so the form,
+  CSV import and JSON agree, and a migration rescored every stored feeding. A food's score is a
+  recency-weighted average pulled toward the pet's usual score for its type, and a favorite has to
+  beat that usual by a point. The same favorites pick which kibbles get a price check.
 - **Unstructured to structured.** Gemini vision reads varied health-checkup photos, and its output is
   validated as ActiveRecord records before anything is saved.
 - **A public login on a live app.** The demo account's password is published, so one visitor could
@@ -121,5 +126,5 @@ The full system design, including the security review and its open items, is in 
 ## Results
 
 - In daily use by my household.
-- About 730 tests, 61 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 750 tests, 61 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
 - Runs on web, as a PWA and as an Android app, in English, 繁體中文 and 日本語.

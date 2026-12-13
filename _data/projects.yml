@@ -32,10 +32,10 @@
     architecture: Rails monolith + job queue
     challenges: Duplicate bills, double sends
     decisions: 6 written ADRs
-    results: Daily use, ~820 tests
+    results: Daily use, ~930 tests
   metrics:
     - In daily use
-    - ~820 tests
+    - ~930 tests
     - zh-TW / EN
   points:
     - lead: Sheet to product
@@ -43,9 +43,9 @@
     - lead: Bills that fill themselves in
       text: A daily job syncs gas bills from the utility's site; electricity and water bills arrive as forwarded e-bill emails, read through the Gmail API only when the company signed them. Each bill is matched to its period, never added twice, and marked paid when the company says so.
     - lead: Supplies and run-out forecasts
-      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. Logging a use, one or any number at once, asks before it saves and confirms in place with a ✓ and Undo; a history groups each purchase with every use after it, where a mistaken use can be undone; and a where-to-buy view ranks every brand and store by price per piece from past purchases.
+      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. Logging a use, one or any number at once, asks before it saves and confirms in place with a ✓ and Undo; a history groups each purchase with every use after it, where a mistaken use can be undone; a where-to-buy view ranks every brand and store by price per piece from past purchases; and a purchase planner says whether a pack will be used up before its expiry date, counting the stock on hand first.
     - lead: Vehicles and fuel
-      text: Logs each fill-up by scanning the gas station's Taiwan e-invoice (litres, price and the discount line) or by typing it in. It works out km/L from one full tank to the next, with top-ups counted in the next tank, plus cost per km and what discounts saved, and marks each fill-up's real price per litre ▲ or ▼ against the last fill-up of the same fuel, saying whether the pump price or the discount moved.
+      text: Logs each fill-up by scanning the gas station's Taiwan e-invoice (litres, price and the discount line) or by typing it in. It works out km/L from one full tank to the next, with top-ups counted in the next tank, plus cost per km and what discounts saved, and marks each fill-up's real price per litre ▲ or ▼ against the last fill-up of the same fuel, saying whether the pump price or the discount moved. Years of old fill-ups import from another app's backup (a SQLite file opened read-only, with its schema untrusted) after a check that flags repeats, odometers going backwards and likely top-ups; fill-ups and the analysis export as one CSV.
     - lead: Reliable reminders
       text: One daily digest per member in their own time zone, by Web Push, email and in-app inbox. Unique indexes act as locks so a double run never sends twice, and push counts as delivered only after the device confirms it.
     - lead: Operations and testing
@@ -84,10 +84,10 @@
     architecture: One HTML app for web, PWA and Android
     challenges: Roles, time zones, fragile sites
     decisions: Monolith, one role policy
-    results: Daily use, ~730 tests
+    results: Daily use, ~750 tests
   metrics:
     - In daily use
-    - ~730 tests (61 browser)
+    - ~750 tests (61 browser)
     - Web · PWA · Android
     - EN / zh-TW / JA
   points:
@@ -97,6 +97,8 @@
       text: Monthly Nokogiri scraper across two Taiwan shopping sites (BigGo HTML, PChome JSON API), ranking kibble for each pet's species (cat or dog) by NT$ per kg. Selectors survive hashed class names that change on redeploy; a changed layout is told apart from "no results" and raises an alert; requests are rate-limited and follow robots.txt; tested against saved HTML fixtures.
     - lead: Background work
       text: Care and weight reminders at each household's local time, with fallback from Android push (Firebase) to LINE to email, plus daily Google Drive backups at each owner's chosen hour.
+    - lead: Fair food rankings
+      text: Each meal is scored by one model callback, so the form, CSV import and JSON agree, and a migration rescored every stored feeding. A food's score is a recency-weighted average pulled toward the pet's usual score for that food type, so one great day no longer tops the list; the favorites it picks drive the price check and feeding suggestions.
     - lead: Unstructured to structured
       text: Gemini vision turns varied health-checkup photos into validated ActiveRecord records.
     - lead: Testing and CI
