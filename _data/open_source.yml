@@ -1,4 +1,10 @@
 # Open-source contributions, newest first. status: merged | open
+- repo: taskdeskdev/taskdesk
+  title: CI shellchecks every shell script, found with git instead of a fixed list, including the server scripts that run as root, kit hooks and git hooks; a syntax error in any file now fails the step
+  url: https://github.com/taskdeskdev/taskdesk/pull/2047
+  date: Dec 2026
+  status: merged
+
 - repo: abhigyanpatwari/GitNexus
   title: Replace scattered console.log calls with a dev-only debug logger
   url: https://github.com/abhigyanpatwari/GitNexus/pull/4147
@@ -18,31 +24,19 @@
   status: merged
 
 - repo: taskdeskdev/taskdesk
-  title: "CI pins one shellcheck version (0.12.0) and takes grep -q out of pipes under pipefail, where SIGPIPE could turn a match into \"not found\" (builds on #2047)"
+  title: "CI pins one shellcheck version (0.12.0) and takes grep -q out of pipes under pipefail, where SIGPIPE could turn a match into \"not found\""
   url: https://github.com/taskdeskdev/taskdesk/pull/2053
   date: Dec 2026
   status: open
 
-- repo: taskdeskdev/taskdesk
-  title: CI finds every shell script with git instead of a fixed list, including the ones that run as root on servers (builds on #2037)
-  url: https://github.com/taskdeskdev/taskdesk/pull/2047
-  date: Dec 2026
-  status: open
-
-- repo: taskdeskdev/taskdesk
-  title: CI shellchecks the server scripts, kit hooks and git hooks too, and a syntax error in any file now fails the step
-  url: https://github.com/taskdeskdev/taskdesk/pull/2037
-  date: Dec 2026
-  status: open
-
 - repo: abhigyanpatwari/GitNexus
-  title: Restore web chat history across page reloads and repository switches (review passed, in the merge queue)
+  title: Restore web chat history across page reloads and repository switches (CI passed, waiting for the maintainer's review)
   url: https://github.com/abhigyanpatwari/GitNexus/pull/4152
   date: Nov 2026
   status: open
 
 - repo: serpapi/serpapi-cpp
-  title: Rewrite the README's Docker section around the rake tasks CI runs (follow-up the maintainer asked for in #8)
+  title: "Rewrite the README's Docker section around the rake tasks CI runs (follow-up the maintainer asked for in #8)"
   url: https://github.com/serpapi/serpapi-cpp/pull/13
   date: Dec 2026
   status: open
