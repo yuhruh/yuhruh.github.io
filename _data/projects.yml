@@ -58,7 +58,7 @@
   image: /assets/images/ajiLogo.png
   video: /assets/videos/pet-tracker-intro.mp4
   poster: /assets/images/pet-tracker-intro-poster.jpg
-  video_label: An 85-second walkthrough of Pet Tracker on a phone
+  video_label: A 90-second walkthrough of Pet Tracker on a phone
   live: https://pet-feeding-tracker-v4.up.railway.app
   live_label: Live app (try the demo)
   # A shared demo account (user #20) with a sample cat and made-up feedings
