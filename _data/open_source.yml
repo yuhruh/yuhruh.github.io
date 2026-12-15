@@ -30,7 +30,7 @@
   status: merged
 
 - repo: taskdeskdev/taskdesk
-  title: "CI pins one shellcheck version (0.12.0) and takes grep -q out of pipes under pipefail, where SIGPIPE could turn a match into \"not found\""
+  title: "CI pins one shellcheck version (0.12.0) and takes grep -q out of pipes under pipefail, where SIGPIPE could turn a match into \"not found\" (kept open for later by the maintainer)"
   url: https://github.com/taskdeskdev/taskdesk/pull/2053
   date: Dec 2026
   status: open
