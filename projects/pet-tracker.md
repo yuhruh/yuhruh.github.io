@@ -130,5 +130,5 @@ The full system design, including the security review and its open items, is in 
 ## Results
 
 - In daily use by my household.
-- About 780 tests, 69 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 790 tests, 69 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
 - Runs on web, as a PWA and as an Android app, in English, 繁體中文 and 日本語.
