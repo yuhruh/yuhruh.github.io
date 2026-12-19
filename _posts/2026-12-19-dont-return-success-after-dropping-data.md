@@ -116,7 +116,7 @@ Mapped onto the table above:
   ```
 
   So "my bill didn't show up" has an answer on the page, such as *Ignored an email: claims to be
-  from …@taipower.com.tw but failed Gmail's sender check*, or *Ignored an email: a 台水 email, but 台水
+  from …@taipower.com.tw but failed Gmail's sender check*, or *Ignored an email: a Taiwan Water email, but Taiwan Water
   isn't turned on for this ledger*. The bill reader does the same when it gets as far as the bill
   but won't apply it: *Couldn't read a bill in a Taiwan Power Company email. Nothing was changed.*
 - **Broken: this message.** The error goes to Sentry with the message's ID, any half-made changes
