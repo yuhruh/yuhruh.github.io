@@ -129,19 +129,21 @@ Mapped onto the table above:
 One ordering detail does a lot of work: `done!` labels a message *before* it moves it to Trash. If
 trashing fails, the message is still marked handled, so it isn't processed a second time.
 
-## 4. Make "acknowledge" safe to repeat
+## 4. Make retries harmless
 
-"Refuse it and let it retry" only works if a retry is harmless. If processing the same email twice
-added the same bill twice, I'd be tempted to acknowledge everything just to avoid duplicates, which
-is exactly how silent drops start.
+Saying "try again later" only works if trying again can't cause damage. If the same email could
+add the same bill twice, I'd be tempted to accept everything just to avoid duplicates, and that's
+how silent drops start.
 
-So the bill writer matches before it adds: a bill is matched to one the household already has by
-the reference it was created with, then by the same billing period, or a due date within seven
-days with the same or no amount. One match is updated, no match is added, and two or more possible
-matches change nothing and are listed for a person to look at. There's a test for it: *every
-handled message is moved to Trash, and a bill forwarded again after that isn't added twice*.
+So before adding a bill, the app checks whether the household already has it:
 
-Idempotency and honest status codes go together. Each makes the other affordable.
+- **Already there:** update that bill.
+- **Not there:** add it.
+- **Not sure** (two bills could be the one): change nothing, and show it for a person to check.
+
+The same email can arrive twice and still give one bill. A test checks exactly that.
+
+Once retries are safe, there's no reason to say "got it" for data you didn't keep.
 
 ## 5. Watch for the data that never arrives
 
