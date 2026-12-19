@@ -29,12 +29,6 @@
   date: May 2026
   status: merged
 
-- repo: taskdeskdev/taskdesk
-  title: "CI pins one shellcheck version (0.12.0) and takes grep -q out of pipes under pipefail, where SIGPIPE could turn a match into \"not found\" (kept open for later by the maintainer)"
-  url: https://github.com/taskdeskdev/taskdesk/pull/2053
-  date: Dec 2026
-  status: open
-
 - repo: abhigyanpatwari/GitNexus
   title: Restore web chat history across page reloads and repository switches (CI passed, waiting for the maintainer's review)
   url: https://github.com/abhigyanpatwari/GitNexus/pull/4152
