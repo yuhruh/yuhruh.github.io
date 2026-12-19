@@ -12,7 +12,7 @@
   # A shared demo account with made-up data (web: bin/rails demo:create resets it and prints a new password)
   demo_email: demo@example.com
   demo_password: JFhKym4aj4Cv
-  demo_data: a sample household with made-up bills, supplies and a car and scooter
+  demo_data: a sample household with made-up bills, a year of everyday spending, supplies and a car and scooter
   demo_locked: account settings, deleting the account or household, invitations, Google and Drive links, utility logins and photo uploads
   source: https://github.com/yuhruh/HouseHold_Notification
   ci_badge: https://github.com/yuhruh/HouseHold_Notification/actions/workflows/ci.yml/badge.svg
@@ -22,7 +22,7 @@
       url: https://github.com/yuhruh/HouseHold_Notification/tree/main/docs/adr
   case_study: /projects/household-tracker/
   summary: >-
-    A shared tracker for bills, household supplies and vehicles (PWA) in zh-TW and English that replaced my family's Google Sheet.
+    A shared tracker for bills, everyday spending, household supplies and vehicles (PWA) in zh-TW and English that replaced my family's Google Sheet.
   kicker: >-
     Background jobs pull bills in from a utility site and signed e-bill emails, match each one to its
     billing period, and never add the same bill twice. My family uses it every day.
@@ -32,20 +32,20 @@
     architecture: Rails monolith + job queue
     challenges: Duplicate bills, double sends
     decisions: 6 written ADRs
-    results: Daily use, ~1,030 tests
+    results: Daily use, ~1,050 tests
   metrics:
     - In daily use
-    - ~1,030 tests
+    - ~1,050 tests
     - zh-TW / EN
   points:
     - lead: Sheet to product
-      text: Shared ledgers with one-step bill entry by scanning a Taiwan bill's barcodes (or reading a bill PDF or photo), recurring bills that never duplicate, payments that record a card discount (LINE Points and similar), expense charts, and a preview-then-commit CSV import that is safe to re-run.
+      text: Shared ledgers with one-step bill entry by scanning a Taiwan bill's barcodes (or reading a bill PDF or photo), recurring bills that never duplicate, payments that record a card discount (LINE Points and similar), expense charts, and a preview-then-commit CSV import that is safe to re-run. Everyday spending that never had a bill (a lunch, a haircut) goes on a month calendar with each day's total, private to the person who adds it, and Expense Analysis shows the year as bills, your own spending, or both.
     - lead: Bills that fill themselves in
       text: A daily job syncs gas bills from the utility's site; electricity and water bills arrive as forwarded e-bill emails, read through the Gmail API only when the company signed them. Each bill is matched to its period, never added twice, and marked paid when the company says so.
     - lead: Supplies and run-out forecasts
       text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. Logging a use, one or any number at once, asks before it saves and confirms in place with a ✓ and Undo; a history groups each purchase with every use after it, where a mistaken use can be undone; a where-to-buy view ranks every brand and store by price per piece from past purchases; and a purchase planner says whether a pack will be used up before its expiry date, counting the stock on hand first.
     - lead: Vehicles and fuel
-      text: Logs each fill-up by scanning the gas station's Taiwan e-invoice (litres, price and the discount line) or by typing it in. It works out km/L from one full tank to the next, with top-ups counted in the next tank, plus cost per km and what discounts saved, and marks each fill-up's real price per litre ▲ or ▼ against the last fill-up of the same fuel, saying whether the pump price or the discount moved. Years of old fill-ups import from another app's backup (a SQLite file opened read-only, with its schema untrusted) after a check that flags repeats, odometers going backwards and likely top-ups; fill-ups and the analysis export as one CSV.
+      text: Logs each fill-up by scanning the gas station's Taiwan e-invoice (litres, price and the discount line), or from just the amount paid and the odometer: the station, fuel, price per litre (CPC's list price that day, fetched nightly from its open data, or last time's at that station) and discount are filled in, and the litres are worked out. It works out km/L from one full tank to the next, with top-ups counted in the next tank, plus cost per km and what discounts saved, and marks each fill-up's real price per litre ▲ or ▼ against the last fill-up of the same fuel, saying whether the pump price or the discount moved. Years of old fill-ups import from another app's backup (a SQLite file opened read-only, with its schema untrusted) after a check that flags repeats, odometers going backwards and likely top-ups; fill-ups and the analysis export as one CSV.
     - lead: Reliable reminders
       text: One daily digest per member in their own time zone, by Web Push, email and in-app inbox. Unique indexes act as locks so a double run never sends twice, and push counts as delivered only after the device confirms it.
     - lead: Operations and testing
