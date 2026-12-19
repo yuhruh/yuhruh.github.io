@@ -13,8 +13,9 @@ layout: default
     <p class="hero-tagline">{{ site.tagline }}</p>
     <div class="hero-lede">
       <p>
-        TypeScript/NestJS and Rails backends on PostgreSQL, currently for an early-stage US startup on web,
-        iOS and Android, after ten years as a process and R&amp;D engineer.
+        TypeScript/NestJS and Rails backends on PostgreSQL: API integrations, background jobs and reliable
+        webhooks. Currently working cross-platform for an early-stage US startup on web, iOS and Android,
+        after ten years of industrial R&amp;D and process engineering.
       </p>
     </div>
     <ul class="chips" aria-label="Location and terms">
@@ -251,15 +252,24 @@ layout: default
   </ul>
 
   <div class="fit">
+    <div class="panel panel-wide">
+      <h3 class="panel-title mono">How to hire me from Taiwan</h3>
+      <p class="panel-note">I work remotely with international engineering teams and cover most of the European business day without relocating. Working hours: {{ site.working_hours }}.</p>
+      <ol class="options">
+        {%- for o in site.engagement_options %}
+        <li><strong>{{ o.title }}</strong><span>{{ o.text }}</span></li>
+        {%- endfor %}
+      </ol>
+    </div>
     <div class="panel">
       <h3 class="panel-title mono">Workday overlap</h3>
       <table class="overlap">
-        <caption>My hours (13:00–23:00 GMT+8) in local time, counted against a 09:00–17:00 day.</caption>
+        <caption>My hours (15:00–23:00 UTC+8) in local time, counted against a 09:00–17:00 day.</caption>
         <tbody>
-          <tr><th scope="row">CET (winter)<span class="bar" aria-hidden="true"><i style="width:87.5%"></i></span></th><td>06:00–16:00 · 7 h</td></tr>
-          <tr><th scope="row">CEST (summer)<span class="bar" aria-hidden="true"><i style="width:100%"></i></span></th><td>07:00–17:00 · 8 h</td></tr>
-          <tr><th scope="row">UK GMT (winter)<span class="bar" aria-hidden="true"><i style="width:75%"></i></span></th><td>05:00–15:00 · 6 h</td></tr>
-          <tr><th scope="row">UK BST (summer)<span class="bar" aria-hidden="true"><i style="width:87.5%"></i></span></th><td>06:00–16:00 · 7 h</td></tr>
+          <tr><th scope="row">CET (winter)<span class="bar" aria-hidden="true"><i style="width:100%"></i></span></th><td>08:00–16:00 · 8 h</td></tr>
+          <tr><th scope="row">CEST (summer)<span class="bar" aria-hidden="true"><i style="width:100%"></i></span></th><td>09:00–17:00 · 8 h</td></tr>
+          <tr><th scope="row">UK GMT (winter)<span class="bar" aria-hidden="true"><i style="width:75%"></i></span></th><td>07:00–15:00 · 6 h</td></tr>
+          <tr><th scope="row">UK BST (summer)<span class="bar" aria-hidden="true"><i style="width:87.5%"></i></span></th><td>08:00–16:00 · 7 h</td></tr>
         </tbody>
       </table>
     </div>

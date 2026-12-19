@@ -24,25 +24,34 @@ role: Backend-focused Full-stack Engineer
 role_remote: Remote, EU hours
 tagline: I build backend systems that fail loudly, not silently — APIs, background jobs and integrations that teams can trust in production.
 # Status line at the top of the home page, also used in post and case-study footers.
-availability: Available now · Remote roles on EU hours
+availability: Available now · Remote backend roles from Taiwan on EU hours
 # Logistics chips under the intro on the home page.
 hero_chips:
   - icon: "📍"
     strong: Taiwan
-    text: GMT+8
+    text: UTC+8
   - icon: "🕘"
-    strong: 7–8 h
-    text: EU overlap · 09:00–16:00 CET
+    strong: 8 h
+    text: EU overlap · 08:00–16:00 CET
   - icon: "📄"
-    strong: B2B
-    text: or Taiwan EOR
+    strong: B2B, EOR
+    text: or direct employment
   - icon: "✈️"
-    strong: No visa
-    text: needed
+    strong: No relocation
+    text: or visa needed
 # Location, background and languages appear under About; the rest also in the closing call to action.
-location: Taiwan (GMT+8) · Remote only; open to occasional travel to a European office
-eu_overlap: 7–8 hours every working day · 09:00–16:00 CET / 09:00–17:00 CEST
-engagement: Available for full-time international B2B contracting or employment through a Taiwan-supported EOR arrangement. No relocation or visa sponsorship required.
+location: Taiwan (UTC+8) · Fully remote; open to occasional European office visits
+eu_overlap: 8 hours every working day · 08:00–16:00 CET in winter / 09:00–17:00 CEST in summer
+engagement: Available now for full-time, long-term remote work, through an international B2B contract, a Taiwan-supported EOR or your existing Taiwan entity. No relocation or visa sponsorship required.
+# "How to hire me" panel under About.
+working_hours: 15:00–23:00 Taiwan time (UTC+8)
+engagement_options:
+  - title: International B2B contract
+    text: Full-time, long-term independent contracting with an international company.
+  - title: Employment through a Taiwan-supported EOR
+    text: Conventional full-time employment through an EOR provider that can employ people residing in Taiwan.
+  - title: Direct employment
+    text: Direct employment through your existing Taiwan entity.
 focus: Backend or full-stack · TypeScript, NestJS, Ruby on Rails, PostgreSQL
 background: Building and running my own production apps since 2023 · Software engineer at a US startup since Jul 2026 · 10 years in process and R&D engineering before that
 languages: Mandarin (native) · English (professional working) · Japanese (basic)

@@ -434,3 +434,15 @@ p { margin: 0 0 0.9em; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* ---------- about: how to hire me ---------- */
+.panel-wide { grid-column: 1 / -1; }
+.options { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: opt; }
+.options li {
+  counter-increment: opt; display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+}
+.options li::before { content: "0" counter(opt); font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
+.options strong { font-weight: 600; font-size: 0.95rem; }
+.options span { color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 720px) { .options { grid-template-columns: 1fr; } }
