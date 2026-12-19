@@ -1,13 +1,13 @@
 # Open-source contributions, newest first. status: merged | open
-- repo: taskdeskdev/taskdesk
+- repo: dreamshiftdev/dreamshift
   title: "Mac update check greps the quarantine flags without a pipe, so under pipefail a SIGPIPE can no longer hide a quarantine flag left inside the app"
-  url: https://github.com/taskdeskdev/taskdesk/pull/3044
+  url: https://github.com/dreamshiftdev/dreamshift/pull/3044
   date: Dec 2026
   status: merged
 
-- repo: taskdeskdev/taskdesk
+- repo: dreamshiftdev/dreamshift
   title: CI shellchecks every shell script, found with git instead of a fixed list, including the server scripts that run as root, kit hooks and git hooks; a syntax error in any file now fails the step
-  url: https://github.com/taskdeskdev/taskdesk/pull/2047
+  url: https://github.com/dreamshiftdev/dreamshift/pull/2047
   date: Dec 2026
   status: merged
 
