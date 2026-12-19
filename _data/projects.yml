@@ -32,10 +32,10 @@
     architecture: Rails monolith + job queue
     challenges: Duplicate bills, double sends
     decisions: 6 written ADRs
-    results: Daily use, ~930 tests
+    results: Daily use, ~1,030 tests
   metrics:
     - In daily use
-    - ~930 tests
+    - ~1,030 tests
     - zh-TW / EN
   points:
     - lead: Sheet to product
@@ -84,10 +84,10 @@
     architecture: One HTML app for web, PWA and Android
     challenges: Roles, time zones, fragile sites
     decisions: Monolith, one role policy
-    results: Daily use, ~750 tests
+    results: Daily use, ~780 tests
   metrics:
     - In daily use
-    - ~750 tests (61 browser)
+    - ~780 tests (69 browser)
     - Web · PWA · Android
     - EN / zh-TW / JA
   points:

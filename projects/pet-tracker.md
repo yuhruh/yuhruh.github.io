@@ -99,6 +99,10 @@ caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid C
   CSV import and JSON agree, and a migration rescored every stored feeding. A food's score is a
   recency-weighted average pulled toward the pet's usual score for its type, and a favorite has to
   beat that usual by a point. The same favorites pick which kibbles get a price check.
+- **A log that reads on a phone.** The feeding log was a wide table with colored rows. It is now a
+  day timeline: meals still missing their revisit times or leftover come first, each day shows its wet
+  and dry grams, and editing a meal asks only for what's left to finish, with tap tiles and a live
+  eaten bar. The cat, cats-list and account pages share one settings-list style.
 - **Unstructured to structured.** Gemini vision reads varied health-checkup photos, and its output is
   validated as ActiveRecord records before anything is saved.
 - **A public login on a live app.** The demo account's password is published, so one visitor could
@@ -126,5 +130,5 @@ The full system design, including the security review and its open items, is in 
 ## Results
 
 - In daily use by my household.
-- About 750 tests, 61 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 780 tests, 69 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
 - Runs on web, as a PWA and as an Android app, in English, 繁體中文 and 日本語.
