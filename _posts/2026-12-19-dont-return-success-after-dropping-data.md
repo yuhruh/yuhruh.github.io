@@ -163,7 +163,7 @@ lives in a log table hasn't been reported to anyone.
 Each outcome has a test, named for what it promises rather than how it works:
 
 - *a message that can't be handled is reported and labelled, and doesn't hold up the others*
-- *a 台電 email that isn't signed by 台電 is ignored, even when nothing says it failed*
+- *a Taiwan Power email that isn't signed by Taiwan Power is ignored, even when nothing says it failed*
 - *anything else is ignored, and says why*
 - *a subject the database can't store is still handled, so the mail after it is read*
 - *the job only logs when Gmail can't be read yet*
