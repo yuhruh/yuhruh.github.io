@@ -32,24 +32,26 @@
     architecture: Rails monolith + job queue
     challenges: Duplicate bills, double sends
     decisions: 6 written ADRs
-    results: Daily use, ~1,050 tests
+    results: Daily use, ~1,230 tests
   metrics:
     - In daily use
-    - ~1,050 tests
+    - ~1,230 tests (94 browser)
     - zh-TW / EN
   points:
     - lead: Sheet to product
-      text: Shared ledgers with one-step bill entry by scanning a Taiwan bill's barcodes (or reading a bill PDF or photo), recurring bills that never duplicate, payments that record a card discount (LINE Points and similar), expense charts, and a preview-then-commit CSV import that is safe to re-run. Everyday spending that never had a bill (a lunch, a haircut) goes on a month calendar with each day's total, private to the person who adds it, and Expense Analysis shows the year as bills, your own spending, or both.
+      text: Shared ledgers with one-step bill entry by scanning a Taiwan bill's barcodes (or reading a bill PDF or photo), recurring bills that never duplicate, payments that record a card discount (LINE Points and similar), expense charts, and a preview-then-commit CSV import that is safe to re-run. Everyday spending that never had a bill (a lunch, a haircut) goes on a month calendar with each day's total, private to the person who adds it, with search, CSV export and an import from another money app's backup that skips repeats and can be undone. Expense Analysis shows the year as bills, your own spending, or both.
     - lead: Bills that fill themselves in
-      text: A daily job syncs gas bills from the utility's site; electricity and water bills arrive as forwarded e-bill emails, read through the Gmail API only when the company signed them. Each bill is matched to its period, never added twice, and marked paid when the company says so.
+      text: A daily job syncs gas bills from the utility's site; electricity and water bills arrive as forwarded e-bill emails, read through the Gmail API only when the company signed them. Each bill is matched to its period, never added twice, and marked paid when the company says so. A bill on auto-pay waits for that paid notice instead of showing as overdue, and is flagged only when the notice is late.
     - lead: Supplies and run-out forecasts
-      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. Logging a use, one or any number at once, asks before it saves and confirms in place with a ✓ and Undo; a history groups each purchase with every use after it, where a mistaken use can be undone; a where-to-buy view ranks every brand and store by price per piece from past purchases; and a purchase planner says whether a pack will be used up before its expiry date, counting the stock on hand first.
+      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. Units are the household's own, down to the tablets left in an open box. Logging a use, one or any number at once, asks before it saves and confirms in place with a ✓ and Undo; a history groups each purchase with every use after it, where a mistaken use can be undone; a where-to-buy view ranks every brand and store by price per piece from past purchases; and a purchase planner says whether a pack will be used up before its expiry date, counting the stock on hand first.
     - lead: Vehicles and fuel
       text: "Logs each fill-up by scanning the gas station's Taiwan e-invoice (litres, price and the discount line), or from just the amount paid and the odometer: the station, fuel, price per litre (CPC's list price that day, fetched nightly from its open data, or last time's at that station) and discount are filled in, and the litres are worked out. It works out km/L from one full tank to the next, with top-ups counted in the next tank, plus cost per km and what discounts saved, and marks each fill-up's real price per litre ▲ or ▼ against the last fill-up of the same fuel, saying whether the pump price or the discount moved. Years of old fill-ups import from another app's backup (a SQLite file opened read-only, with its schema untrusted) after a check that flags repeats, odometers going backwards and likely top-ups; fill-ups and the analysis export as one CSV."
     - lead: Reliable reminders
-      text: One daily digest per member in their own time zone, by Web Push, email and in-app inbox. Unique indexes act as locks so a double run never sends twice, and push counts as delivered only after the device confirms it.
+      text: One daily digest per member in their own time zone, by Web Push, email and in-app inbox. Unique indexes act as locks so a double run never sends twice, and push counts as delivered only after the device confirms it. When one may not have arrived, the owner sees why and can resend it.
+    - lead: Usage analytics
+      text: A star schema in the same PostgreSQL database (daily facts for households, features, reminders and page visits) is rebuilt nightly from SQL files and feeds an admin-only stats page. No IP addresses are stored, people and households appear only by a hashed key, bots are counted apart, and raw visits are deleted after 90 days.
     - lead: Operations and testing
-      text: Encrypted weekly database backups plus a Google Drive backup. Brakeman, RuboCop and dependency audits run in GitHub Actions, and security-scan findings are fixed as they come in.
+      text: Encrypted weekly database backups, plus Google Drive backups of bills, spending and vehicles, each on its own schedule. Brakeman, RuboCop and dependency audits run in GitHub Actions, and security-scan findings are fixed as they come in.
   stack: [Rails 8.1, PostgreSQL, Hotwire, Web Push, Gmail API, Google Drive API, Tailwind CSS, Solid Queue, Apache ECharts, Sentry, Railway]
 
 - name: Pet Tracker
@@ -84,15 +86,15 @@
     architecture: One HTML app for web, PWA and Android
     challenges: Roles, time zones, fragile sites
     decisions: Monolith, one role policy
-    results: Daily use, ~790 tests
+    results: Daily use, ~900 tests
   metrics:
     - In daily use
-    - ~790 tests (69 browser)
+    - ~900 tests (89 browser)
     - Web · PWA · Android
     - EN / zh-TW / JA
   points:
     - lead: Collaboration
-      text: Owners invite caregivers and share read-only links, with one role policy behind every permission. One-tap care logs appear live on everyone's page via Turbo Streams.
+      text: Owners invite caregivers and share read-only links, with one role policy behind every permission. One-tap care logs appear live on everyone's page via Turbo Streams, and the Today page lists what still needs doing first.
     - lead: Price scraping
       text: Monthly Nokogiri scraper across two Taiwan shopping sites (BigGo HTML, PChome JSON API), ranking kibble for each pet's species (cat or dog) by NT$ per kg. Selectors survive hashed class names that change on redeploy; a changed layout is told apart from "no results" and raises an alert; requests are rate-limited and follow robots.txt; tested against saved HTML fixtures.
     - lead: Background work
@@ -100,7 +102,7 @@
     - lead: Fair food rankings
       text: Each meal is scored by one model callback, so the form, CSV import and JSON agree, and a migration rescored every stored feeding. A food's score is a recency-weighted average pulled toward the pet's usual score for that food type, so one great day no longer tops the list; the favorites it picks drive the price check and feeding suggestions.
     - lead: Unstructured to structured
-      text: Gemini vision turns varied health-checkup photos into validated ActiveRecord records.
+      text: Gemini vision reads varied health-checkup photos into a 41-value form grouped by body system, with the filled boxes outlined for review, and validated ActiveRecord records are saved. Reports then show how each value moved since the last one and which are out of range.
     - lead: Testing and CI
       text: Minitest suite with browser tests, plus Brakeman, RuboCop and dependency audits in CI; security reviews and their open items are written up in the architecture doc.
   stack: [Rails 8.1, PostgreSQL, Hotwire, Hotwire Native (Kotlin), Firebase Cloud Messaging, Tailwind CSS, Solid Queue, Nokogiri, Gemini, Railway]

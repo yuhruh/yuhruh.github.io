@@ -92,6 +92,14 @@ tables live in the same database, so there is no Redis and no separate worker se
   phone with the app closed, the screen off and battery saver on. Receipts ranged from half a second
   to 112 minutes; an overnight retest in deep Doze arrived in 4.4 minutes, which is fine for a daily
   digest.
+- **Phones that could never turn push on.** Newer Android Chrome subscribes through a new Google push
+  address, and my own allowlist of push services refused it, so those members only saw "try again" and
+  their reminders failed as "no device". The allowlist now takes the new address, and a refusal is
+  reported to me, explained to the member as not their settings, and shown to the ledger's owner.
+- **Usage numbers without storing who.** To see which features get used, nightly SQL builds a small
+  star schema in the same PostgreSQL database. It stores no IP addresses and holds people and
+  households only by a hashed key. Bots, including ones posing as desktop Chrome, are counted apart,
+  and raw visits are deleted after 90 days.
 - **Backups that actually restore.** A pre-launch check found the image's `pg_dump` (15) couldn't
   dump Railway's PostgreSQL 18, so the backup job would have failed. The Dockerfile now pins the
   client to the server's major version.
@@ -130,6 +138,6 @@ Each decision is written up as an ADR in the repo.
 ## Results
 
 - Replaced the family sheet and is in daily use.
-- About 1,050 tests, with Brakeman, RuboCop and dependency audits in CI.
-- Encrypted weekly database backups plus a Google Drive backup, and security-scan findings fixed as
+- About 1,230 tests, 94 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
+- Encrypted weekly database backups plus scheduled Google Drive backups, and security-scan findings fixed as
   they come in.

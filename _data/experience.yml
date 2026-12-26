@@ -5,17 +5,17 @@
   org: Early-stage US startup
   note: Independent contractor, remote
   period: 2026.07 — Present
-  tagline: ~20–50 person team · Consumer app on web, iOS and Android · Joined mid-project
+  tagline: Production software on web, iOS and Android
   stack: [TypeScript, NestJS, PostgreSQL, React, React Native]
   points:
     - lead: Backend & data model
-      text: Design NestJS REST endpoints and PostgreSQL schema changes. Consolidated business rules that had drifted apart across clients into one server-side resolver, so API, web and mobile enforce the same logic. Integrated in-app purchases on iOS and Android.
+      text: Design NestJS REST endpoints and PostgreSQL schema changes, and keep business rules in one place on the server so API, web and mobile enforce the same logic.
     - lead: Type-safe contracts
-      text: Built a TypeScript code-generation pipeline that emits Swift and Kotlin from one schema, replacing hand-maintained type definitions across three platforms. Moved hard-coded styling onto shared design tokens for light and dark themes.
+      text: Built a TypeScript code-generation pipeline that emits Swift and Kotlin from one schema, replacing hand-maintained type definitions across three platforms.
     - lead: Integration reliability
-      text: Added per-device delivery receipts to push notifications. Reworked webhook and inbound-email handlers that reported success while dropping data, so failures now surface instead of disappearing.
+      text: Build push-notification, webhook and inbound-email handling that tracks delivery and surfaces failures instead of hiding them.
     - lead: Production debugging
-      text: Own QA-reported bugs end to end — root cause, fix, tested builds on all three platforms — including time-zone bugs caused by computing weeks in UTC.
+      text: Take bugs from root cause to fix to tested builds on web, iOS and Android.
     - lead: How I work
       text: I write the root-cause analysis and plan, review every diff, and verify on web, iOS and Android before opening a PR. I use AI agents (Claude Code) to draft changes in parallel, which lets me move several tickets at once without lowering the review bar.
 
@@ -27,7 +27,7 @@
     - lead: Launch School
       text: Completed Launch School's mastery-based software engineering program.
     - lead: Two production apps
-      text: Designed, built and run Pet Tracker and Household Tracker (see Case studies), with about 1,840 tests covering bill parsing, recurring-bill generation, reminder de-duplication, access control, time zones and backups.
+      text: Designed, built and run Pet Tracker and Household Tracker (see Case studies), with about 2,130 tests covering bill parsing, recurring-bill generation, reminder de-duplication, access control, time zones and backups.
 
 - role: Global Process Engineer
   org: Isola Group

@@ -102,9 +102,11 @@ caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid C
 - **A log that reads on a phone.** The feeding log was a wide table with colored rows. It is now a
   day timeline: meals still missing their revisit times or leftover come first, each day shows its wet
   and dry grams, and editing a meal asks only for what's left to finish, with tap tiles and a live
-  eaten bar. The cat, cats-list and account pages share one settings-list style.
-- **Unstructured to structured.** Gemini vision reads varied health-checkup photos, and its output is
-  validated as ActiveRecord records before anything is saved.
+  eaten bar. The rest of the app has since followed: a bottom tab bar on phones in place of the ☰
+  menu, a Today page with what needs doing first, a card per vet visit, and food bags with a fill bar.
+- **Unstructured to structured.** Gemini vision reads varied health-checkup photos into a form of 41
+  values grouped by body system. It says how many it filled and outlines those boxes for the owner to
+  check, and the result is validated as ActiveRecord records before anything is saved.
 - **A public login on a live app.** The demo account's password is published, so one visitor could
   change it, delete the cat or sign everyone else out. A guard refuses those actions for the demo
   account only, while adding, editing and deleting single records still works. Each refused action
@@ -130,5 +132,5 @@ The full system design, including the security review and its open items, is in 
 ## Results
 
 - In daily use by my household.
-- About 790 tests, 69 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 900 tests, 89 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
 - Runs on web, as a PWA and as an Android app, in English, 繁體中文 and 日本語.

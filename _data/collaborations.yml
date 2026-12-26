@@ -18,8 +18,10 @@
     - lead: Workflow rules
       text: >-
         Every instrument usage log now belongs to a booking. Logging without one sends the member to book
-        first, and a "forgot to book" path records the use and notifies admins. Booking is gated on signing
-        the current safety rules, then returns the member to their booking.
+        first, and a "forgot to book" path records the use and notifies admins. Members who finish early can
+        log the real times at once, which frees the rest of the slot and keeps the original booking on
+        record for admins. Booking is gated on signing the current safety rules, then returns the member
+        to their booking.
     - lead: Approval flow
       text: >-
         New chemical categories wait for admin approval, with four ways to resolve a rejection. Built on
@@ -29,7 +31,8 @@
         13 pages and the header in one consistent style: list on the left and details on the right on
         desktop, tabs and a bottom tab bar on phones. Sortable, Excel-style filtered tables for chemicals
         and supplies; a home page that splits "to do" from news; a "time slot × member" grid that
-        highlights when most people can attend. In English the header drops detail step by step until it
+        highlights when most people can attend; and an instrument calendar that shows overlapping bookings
+        side by side, one day at a time on phones. In English the header drops detail step by step until it
         fits. The owner has since restyled three admin pages to match.
     - lead: Member guide and training
       text: >-
@@ -45,6 +48,6 @@
         into shared variables with duplicate rules merged, pixel for pixel unchanged.
     - lead: How the work landed
       text: >-
-        11 feature-branch pull requests, then about 40 commits straight to the shared repository in
+        11 feature-branch pull requests, then about 45 commits straight to the shared repository in
         smaller rounds, each round deployed by the owner.
   stack: [Google Apps Script, JavaScript, CSS, Google Sheets, PostgreSQL (Supabase), Vercel, SVG]

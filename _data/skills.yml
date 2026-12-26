@@ -6,6 +6,6 @@
 - group: Frontend & mobile
   items: [React, React Native, Tailwind CSS, "Hotwire (Turbo / Stimulus)", PWA / Web Push, Apache ECharts]
 - group: Data, infra & quality
-  items: [PostgreSQL, Railway / Render / Heroku, Sentry, GitHub Actions, Minitest, Brakeman, RuboCop, Firebase Cloud Messaging]
+  items: [PostgreSQL, "Analytics (star schema)", Railway / Render / Heroku, Sentry, GitHub Actions, Minitest, Vitest, Brakeman, RuboCop, Firebase Cloud Messaging]
 - group: AI
   items: [Gemini vision API, LLM agent tooling, Claude Code]
