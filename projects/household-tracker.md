@@ -82,41 +82,24 @@ tables live in the same database, so there is no Redis and no separate worker se
 
 ## Engineering challenges
 
-- **The same bill from three sources.** A bill can arrive from the daily gas sync, a forwarded e-bill
-  email, or a manual barcode scan. It has to land once, in the right billing period, and be marked
-  paid when the company says so.
-- **A job that runs twice.** Each member must still get exactly one digest a day, in their own time
-  zone. Unique indexes act as locks, and a push only counts as delivered once the phone confirms it.
-  I wrote this up in [One reminder a day, even when the job runs twice](/notes/one-reminder-a-day/).
-- **Push on a closed Android app, overnight.** Before building on Web Push, I measured it on a real
-  phone with the app closed, the screen off and battery saver on. Receipts ranged from half a second
-  to 112 minutes; an overnight retest in deep Doze arrived in 4.4 minutes, which is fine for a daily
-  digest.
-- **Phones that could never turn push on.** Newer Android Chrome subscribes through a new Google push
-  address, and my own allowlist of push services refused it, so those members only saw "try again" and
-  their reminders failed as "no device". The allowlist now takes the new address, and a refusal is
-  reported to me, explained to the member as not their settings, and shown to the ledger's owner.
-- **Usage numbers without storing who.** To see which features get used, nightly SQL builds a small
-  star schema in the same PostgreSQL database. It stores no IP addresses and holds people and
-  households only by a hashed key. Bots, including ones posing as desktop Chrome, are counted apart,
-  and raw visits are deleted after 90 days.
-- **Backups that actually restore.** A pre-launch check found the image's `pg_dump` (15) couldn't
-  dump Railway's PostgreSQL 18, so the backup job would have failed. The Dockerfile now pins the
-  client to the server's major version.
-- **A public login on a live app.** The demo account's password is published, so anyone could change
-  it or delete the household and lock the next visitor out. A guard refuses those actions for the
-  demo account only, and each one stays on screen, greyed with a lock and "Not in the demo", so
-  visitors still see every feature. Its address takes no mail, so email and push are off for it.
-- **Fuel economy from partial data.** km/L only means something between two full tanks, so a
-  top-up's litres are carried into the next full tank, and a fill-up marked as following a missed one
-  starts a new run instead of inventing a number. A scanned gas-station e-invoice gives litres and
-  price, but the parser drops negative lines, so the discount is recovered as the item amounts minus
-  the invoice total.
-- **Importing another app's backup.** Years of old fill-ups come from a Scooter Helper backup, a
-  SQLite file from someone's phone. It is opened read-only with its schema untrusted and only two
-  tables read. Before anything is saved, a check lists repeats, fill-ups that look like one already
-  logged, odometers going backwards and likely top-ups, and the whole import can be undone until one
-  of its fill-ups is edited. Tests build a made-up backup at run time.
+- **The same bill from three sources.** A bill can come from the gas sync, a forwarded email or a barcode
+  scan. It has to land once, in the right billing period.
+- **A job that runs twice.** Unique indexes act as locks, and a push only counts once the phone confirms
+  it. Write-up: [One reminder a day, even when the job runs twice](/notes/one-reminder-a-day/).
+- **Push on a closed Android app, overnight.** I measured it on a real phone before relying on it. Receipts
+  took from half a second to 112 minutes, which is fine for a daily digest.
+- **Phones that could never turn push on.** My allowlist refused the new push address newer Android Chrome
+  uses. It now accepts it, and any refusal is reported and explained instead of failing quietly.
+- **Usage numbers without storing who.** People and households appear only by a hashed key, bots are
+  counted apart, and raw visits are deleted after 90 days.
+- **Backups that actually restore.** A pre-launch check found that `pg_dump` 15 couldn't dump PostgreSQL 18.
+  The Dockerfile now pins the client to the server's major version.
+- **A public login on a live app.** A guard blocks the demo account from changing its password or deleting
+  the household. Locked actions stay visible, marked "Not in the demo".
+- **Fuel economy from partial data.** km/L only means something between two full tanks, so top-ups carry
+  into the next full tank, and a missed fill-up starts a new run instead of inventing a number.
+- **Importing another app's backup.** The SQLite file is opened read-only with its schema untrusted. A check
+  flags repeats and odd readings before anything is saved, and the import can be undone.
 
 ## Technical decisions
 

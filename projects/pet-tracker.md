@@ -85,39 +85,24 @@ caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid C
 
 ## Engineering challenges
 
-- **Who may do what.** Owners invite caregivers, who record care, and viewers, who only look, through
-  an account or a personal read-only link. One household policy sits behind every permission check.
-- **Everyone sees the same page.** A one-tap care log shows up live on everyone else's page through
-  Turbo Streams, so everyone works from the same up-to-date page.
-- **The right reminder at the right local time.** Care and weight reminders fire at each household's
-  local time, by the channel each person picked, falling back from Android push to LINE to email.
-- **A household that travels.** Meal times are stored in UTC, so moving the household's clock would
-  change how every past meal reads. When the owner's device is on another clock, the app asks whether
-  the pet is there too. Yes moves the time zone and city together and shifts the saved meals in one
-  transaction, so each still reads the time that was typed, and Undo lasts 24 hours.
-- **Live updates that don't interrupt.** A meal saved on one device appears on the others' open pages,
-  which also catch up after a dropped connection or time in the background. An update waits while a
-  field is half filled in or a menu is open.
-- **Shopping sites that change without notice.** The scraper's selectors survive hashed class names
-  that change on every redeploy. A changed layout is told apart from "no results" and raises an alert,
-  requests are rate-limited and follow robots.txt, and tests run against saved HTML fixtures.
-- **One great day shouldn't top the list.** Favorite foods were ranked by their latest best day, and
-  the meal score was computed in three places. Now one model callback scores every meal, so the form,
-  CSV import and JSON agree, and a migration rescored every stored feeding. A food's score is a
-  recency-weighted average pulled toward the pet's usual score for its type, and a favorite has to
-  beat that usual by a point. The same favorites pick which kibbles get a price check.
-- **A log that reads on a phone.** The feeding log was a wide table with colored rows. It is now a
-  day timeline: meals still missing their revisit times or leftover come first, each day shows its wet
-  and dry grams, and editing a meal asks only for what's left to finish, with tap tiles and a live
-  eaten bar. The rest of the app has since followed: a bottom tab bar on phones in place of the ☰
-  menu, a Today page with what needs doing first, a card per vet visit, and food bags with a fill bar.
-- **Unstructured to structured.** Gemini vision reads varied health-checkup photos into a form of 41
-  values grouped by body system. It says how many it filled and outlines those boxes for the owner to
-  check, and the result is validated as ActiveRecord records before anything is saved.
-- **A public login on a live app.** The demo account's password is published, so one visitor could
-  change it, delete the cat or sign everyone else out. A guard refuses those actions for the demo
-  account only, while adding, editing and deleting single records still works. Each refused action
-  stays on screen, greyed with a lock and "Not in the demo", in all three languages.
+- **Who may do what.** Owners, caregivers and viewers share one household, with a single role policy behind
+  every permission check.
+- **The right reminder at the right local time.** Reminders fire at each household's local time and fall back
+  from Android push to LINE to email.
+- **A household that travels.** Meal times are stored in UTC, so changing time zone would change how past
+  meals read. Saved meals are shifted in one transaction, with Undo for 24 hours.
+- **Live updates that don't interrupt.** Turbo Streams keep every open page current, but an update waits
+  while a field is half filled in or a menu is open.
+- **Shopping sites that change without notice.** Selectors survive hashed class names, and a changed layout
+  raises an alert instead of passing as "no results". Requests are rate-limited and follow robots.txt.
+- **One great day shouldn't top the list.** The meal score was computed in three places. One model callback
+  now scores every meal, and a migration rescored the stored ones.
+- **A log that reads on a phone.** A wide table became a day timeline that puts unfinished meals first and
+  asks only for what's missing.
+- **Unstructured to structured.** Values Gemini fills in are outlined for the owner to check, then validated
+  before anything is saved.
+- **A public login on a live app.** A guard blocks the demo account from changing its password or deleting
+  the cat. Locked actions stay visible, marked "Not in the demo".
 
 ## Technical decisions
 
