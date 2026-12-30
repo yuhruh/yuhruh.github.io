@@ -12,6 +12,12 @@
   status: merged
 
 - repo: abhigyanpatwari/GitNexus
+  title: Restore web chat history across page reloads and repository switches
+  url: https://github.com/abhigyanpatwari/GitNexus/pull/4152
+  date: Nov 2026
+  status: merged
+
+- repo: abhigyanpatwari/GitNexus
   title: Replace scattered console.log calls with a dev-only debug logger
   url: https://github.com/abhigyanpatwari/GitNexus/pull/4147
   date: Nov 2026
@@ -28,12 +34,6 @@
   url: https://github.com/svenfuchs/rails-i18n/pull/1171
   date: May 2026
   status: merged
-
-- repo: abhigyanpatwari/GitNexus
-  title: Restore web chat history across page reloads and repository switches (CI passed, waiting for the maintainer's review)
-  url: https://github.com/abhigyanpatwari/GitNexus/pull/4152
-  date: Nov 2026
-  status: open
 
 - repo: serpapi/serpapi-cpp
   title: "Rewrite the README's Docker section around the rake tasks CI runs (follow-up the maintainer asked for in #8)"

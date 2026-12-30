@@ -32,10 +32,10 @@
     architecture: Rails monolith + job queue
     challenges: Duplicate bills, double sends
     decisions: 6 written ADRs
-    results: Daily use, ~1,230 tests
+    results: Daily use, ~1,240 tests
   metrics:
     - In daily use
-    - ~1,230 tests (94 browser)
+    - ~1,240 tests (97 browser)
     - zh-TW / EN
   points:
     - lead: Sheet to product
@@ -43,7 +43,7 @@
     - lead: Bills that fill themselves in
       text: A daily job syncs gas bills from the utility's site; electricity and water bills arrive as forwarded e-bill emails, read through the Gmail API only when the company signed them. Each bill is matched to its period, never added twice, and marked paid when the company says so. A bill on auto-pay waits for that paid notice instead of showing as overdue, and is flagged only when the notice is late.
     - lead: Supplies and run-out forecasts
-      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. Units are the household's own, down to the tablets left in an open box. Logging a use, one or any number at once, asks before it saves and confirms in place with a ✓ and Undo; a history groups each purchase with every use after it, where a mistaken use can be undone; a where-to-buy view ranks every brand and store by price per piece from past purchases; and a purchase planner says whether a pack will be used up before its expiry date, counting the stock on hand first.
+      text: Tracks household stock from product barcodes, Taiwan e-invoice QR codes and invoice PDFs, estimates each item's usage rate and run-out date, and sends a restock alert in time to buy more. Units are the household's own, down to the tablets left in an open box, and a use bigger than what one batch has left takes the rest from the next in one tap. Logging a use, one or any number at once, asks before it saves and confirms in place with a ✓ and Undo; a history groups each purchase with every use after it, where a mistaken use can be undone; a where-to-buy view ranks every brand and store by price per piece from past purchases; and a purchase planner says whether a pack will be used up before its expiry date, counting the stock on hand first.
     - lead: Vehicles and fuel
       text: "Logs each fill-up by scanning the gas station's Taiwan e-invoice (litres, price and the discount line), or from just the amount paid and the odometer: the station, fuel, price per litre (CPC's list price that day, fetched nightly from its open data, or last time's at that station) and discount are filled in, and the litres are worked out. It works out km/L from one full tank to the next, with top-ups counted in the next tank, plus cost per km and what discounts saved, and marks each fill-up's real price per litre ▲ or ▼ against the last fill-up of the same fuel, saying whether the pump price or the discount moved. Years of old fill-ups import from another app's backup (a SQLite file opened read-only, with its schema untrusted) after a check that flags repeats, odometers going backwards and likely top-ups; fill-ups and the analysis export as one CSV."
     - lead: Reliable reminders
@@ -86,15 +86,19 @@
     architecture: One HTML app for web, PWA and Android
     challenges: Roles, time zones, fragile sites
     decisions: Monolith, one role policy
-    results: Daily use, ~900 tests
+    results: Daily use, ~1,040 tests
   metrics:
     - In daily use
-    - ~900 tests (89 browser)
+    - ~1,040 tests (107 browser)
     - Web · PWA · Android
     - EN / zh-TW / JA
   points:
     - lead: Collaboration
-      text: Owners invite caregivers and share read-only links, with one role policy behind every permission. One-tap care logs appear live on everyone's page via Turbo Streams, and the Today page lists what still needs doing first.
+      text: Owners invite caregivers and share read-only links, with one role policy behind every permission. One-tap care logs appear live on everyone's page via Turbo Streams, and the Today page lists what still needs doing first. Open pages catch up by themselves after a dropped connection, but wait while a field is half filled in.
+    - lead: Travel and time zones
+      text: When the owner's device is on another clock, the app asks whether the pet is there too. Yes moves the household's time zone and city together and shifts saved meals in one transaction, so each keeps the time that was typed; Undo lasts 24 hours.
+    - lead: Appetite and weather
+      text: Each day's outdoor high and low (Open-Meteo) sits over the food chart, and a comparison shows how much the pet eats on cooler and warmer days, leaving out boarding stays.
     - lead: Price scraping
       text: Monthly Nokogiri scraper across two Taiwan shopping sites (BigGo HTML, PChome JSON API), ranking kibble for each pet's species (cat or dog) by NT$ per kg. Selectors survive hashed class names that change on redeploy; a changed layout is told apart from "no results" and raises an alert; requests are rate-limited and follow robots.txt; tested against saved HTML fixtures.
     - lead: Background work

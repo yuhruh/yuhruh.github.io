@@ -91,6 +91,13 @@ caching and WebSocket pub/sub all run on PostgreSQL through Solid Queue, Solid C
   Turbo Streams, so everyone works from the same up-to-date page.
 - **The right reminder at the right local time.** Care and weight reminders fire at each household's
   local time, by the channel each person picked, falling back from Android push to LINE to email.
+- **A household that travels.** Meal times are stored in UTC, so moving the household's clock would
+  change how every past meal reads. When the owner's device is on another clock, the app asks whether
+  the pet is there too. Yes moves the time zone and city together and shifts the saved meals in one
+  transaction, so each still reads the time that was typed, and Undo lasts 24 hours.
+- **Live updates that don't interrupt.** A meal saved on one device appears on the others' open pages,
+  which also catch up after a dropped connection or time in the background. An update waits while a
+  field is half filled in or a menu is open.
 - **Shopping sites that change without notice.** The scraper's selectors survive hashed class names
   that change on every redeploy. A changed layout is told apart from "no results" and raises an alert,
   requests are rate-limited and follow robots.txt, and tests run against saved HTML fixtures.
@@ -132,5 +139,5 @@ The full system design, including the security review and its open items, is in 
 ## Results
 
 - In daily use by my household.
-- About 900 tests, 89 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
+- About 1,040 tests, 107 of them browser tests, with Brakeman, RuboCop and dependency audits in CI.
 - Runs on web, as a PWA and as an Android app, in English, 繁體中文 and 日本語.
