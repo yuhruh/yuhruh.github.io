@@ -26,8 +26,8 @@
   points:
     - lead: Launch School
       text: Completed Launch School's mastery-based software engineering program.
-    - lead: Two production apps
-      text: Designed, built and run Pet Tracker and Household Tracker (see Case studies), with about 2,280 tests covering bill parsing, recurring-bill generation, reminder de-duplication, access control, time zones and backups.
+    - lead: Production apps
+      text: Designed and built Pet Tracker, a Rails 8 app in daily use with about 1,040 tests. Household Tracker followed in October 2026 (see Case studies).
 
 - role: Global Process Engineer
   org: Isola Group
