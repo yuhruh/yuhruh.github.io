@@ -17,21 +17,22 @@
   points:
     - lead: Workflow rules
       text: >-
-        Tied every instrument usage log to a booking, behind a safety sign-off; finishing early frees the
-        rest of the slot.
+        Integrated instrument-usage logs with bookings behind a safety sign-off gate; finishing early
+        frees the rest of the slot.
     - lead: Approval flow
       text: >-
-        New chemical categories wait for admin approval (Apps Script and PostgreSQL, with backend tests).
-    - lead: Desktop and phone redesign
+        Built a tested chemical-category approval workflow using Apps Script and PostgreSQL.
+    - lead: Desktop and mobile redesign
       text: >-
-        13 pages and the header in one consistent style, which the owner reused on three admin pages.
+        Redesigned 13 pages and the header in one consistent style; the owner reused the design on three
+        admin pages.
     - lead: Member guide and training
       text: >-
         Topic cards, an orientation board, a graduation roadmap and animated SOP demos, informed by my
         chemistry M.S.
     - lead: Under the hood
       text: >-
-        Fixed a crash on phones, added a retry for stale cached modules, and moved colors into shared
+        Fixed a mobile crash, added a retry for stale cached modules, and moved colors into shared
         variables.
     - lead: How the work landed
       text: >-

@@ -9,15 +9,13 @@
   stack: [TypeScript, NestJS, PostgreSQL, React, React Native]
   points:
     - lead: Backend & data model
-      text: Design NestJS REST endpoints and PostgreSQL schema changes, and keep business rules in one place on the server so API, web and mobile enforce the same logic.
+      text: Design NestJS REST endpoints and PostgreSQL schemas, centralizing business rules so API, web, and mobile enforce consistent logic.
     - lead: Type-safe contracts
-      text: Built a TypeScript code-generation pipeline that emits Swift and Kotlin from one schema, replacing hand-maintained type definitions across three platforms.
+      text: Built a TypeScript code generator that produces Swift and Kotlin types from one schema, eliminating manually maintained definitions across three platforms.
     - lead: Integration reliability
-      text: Build push-notification, webhook and inbound-email handling that tracks delivery and surfaces failures instead of hiding them.
-    - lead: Production debugging
-      text: Take bugs from root cause to fix to tested builds on web, iOS and Android.
+      text: Build push-notification, webhook, and inbound-email workflows with delivery tracking and visible failure reporting.
     - lead: How I work
-      text: I write the root-cause analysis and plan, review every diff, and verify on web, iOS and Android before opening a PR. I use AI agents (Claude Code) to draft changes in parallel, which lets me move several tickets at once without lowering the review bar.
+      text: Document root causes and fix plans; use Claude Code to draft changes in parallel, then review every diff and verify web, iOS, and Android builds before opening PRs.
 
 - role: Software Engineering Training & Independent Product Development
   note: Full-time career transition, Taiwan
@@ -25,7 +23,7 @@
   stack: [Ruby, Rails 8, Hotwire, PostgreSQL, Solid Queue, Minitest]
   points:
     - lead: Launch School
-      text: Completed Launch School's mastery-based software engineering program.
+      text: Completed Launch School's mastery-based software engineering program (part-time from 2019, full-time from May 2023).
     - lead: Production apps
       text: Designed and built Pet Tracker, a Rails 8 app in daily use with about 1,040 tests. Household Tracker followed in October 2026 (see Case studies).
 
@@ -35,9 +33,9 @@
   tagline: Copper-clad laminates for printed circuit boards
   points:
     - lead: Distributed teams
-      text: Led international product development across sites in Taiwan, Germany and the U.S., coordinating R&D, production and customer teams across time zones and delivering complex technical programs on schedule.
+      text: Led product development across Taiwan, Germany, and the US, coordinating R&D, production and customer teams across time zones and delivering complex technical programs on schedule.
     - lead: Root-cause analysis
-      text: Traced production defects and raw-material and process bottlenecks to their root causes, then made the fixes last with corrective actions and the SAP bill-of-materials changes they required.
+      text: Identified root causes of defects and of raw-material and process bottlenecks, and made lasting fixes via corrective actions and SAP BOM changes.
     - lead: Data
       text: Analyzed production data to compare new products against existing ones.
 
@@ -47,8 +45,8 @@
   tagline: Copper foil and PCB materials
   points:
     - lead: Customer impact
-      text: Led a copper-foil quality evaluation project that produced an NT$3.0M/month revenue increase; turned client feedback into technical fixes and a quality-management process the team adopted.
+      text: Led a copper-foil quality project that increased revenue by NT$3.0M/month; turned client feedback into technical fixes and a quality-management process the team adopted.
     - lead: Quality systems
       text: Prepared APQP / PPAP documentation for automotive certification and audited the production line against standard operating procedures.
     - lead: R&D
-      text: Introduced a measurement method that cut deviation by 60% in PCB formulation studies and scaled it up through plant trials; drafted 10 patent specifications for rights across Asia-Pacific.
+      text: Introduced a measurement method that reduced deviation by 60% in PCB formulation studies and scaled it up through plant trials; drafted 10 Asia-Pacific patent specifications.

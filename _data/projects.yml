@@ -39,19 +39,19 @@
     - zh-TW / EN
   points:
     - lead: Sheet to product
-      text: Shared ledgers with barcode bill entry, recurring bills that never duplicate, a private spending calendar, expense charts and a CSV import that is safe to re-run.
+      text: Replaced a family Google Sheet with barcode bill entry, duplicate-safe recurring bills, repeatable preview-and-commit CSV imports, a private spending calendar and expense charts.
     - lead: Bills that fill themselves in
-      text: Gas bills sync daily from the utility's site; electricity and water bills arrive as signed e-bill emails. Each is matched to its period, added once and marked paid when the company says so.
+      text: Automated daily retrieval of gas bills from the utility's site and signed electricity and water e-bills via the Gmail API, each recorded once per billing period and marked paid when the company says so.
     - lead: Supplies and run-out forecasts
       text: Scans barcodes and e-invoices, forecasts when each item runs out, alerts in time to restock and compares past prices by brand and store. Every use can be undone.
     - lead: Vehicles and fuel
-      text: Logs a fill-up from an e-invoice, or just the amount paid and the odometer, then works out km/L, cost per km and the real price per litre.
+      text: Parses fuel e-invoices, or takes just the amount paid and the odometer, for km/L, cost per km and actual price per litre.
     - lead: Reliable reminders
-      text: One digest a day per member, in their own time zone, by Web Push, email and in-app inbox. Failed deliveries are shown to the owner, who can resend them.
+      text: One daily reminder per member in their local time, enforced by unique-index locks; pushes count only after device confirmation. Failed deliveries are shown to the owner, who can resend them.
     - lead: Usage analytics
-      text: A nightly-built star schema in PostgreSQL feeds an admin-only stats page, with no IP addresses stored.
+      text: Nightly PostgreSQL star-schema analytics with hashed keys, no IP address storage and separate bot counts.
     - lead: Operations and testing
-      text: Encrypted weekly backups, scheduled Google Drive backups, and Brakeman, RuboCop and dependency audits in CI.
+      text: About 1,240 tests, Brakeman, RuboCop and dependency audits in CI, six architecture decision records, and encrypted backups.
   stack: [Rails 8.1, PostgreSQL, Hotwire, Web Push, Gmail API, Google Drive API, Tailwind CSS, Solid Queue, Apache ECharts, Sentry, Railway]
 
 - name: Pet Tracker
@@ -94,21 +94,21 @@
     - EN / zh-TW / JA
   points:
     - lead: Collaboration
-      text: Owners invite caregivers and share read-only links under one role policy. Care logs appear live on everyone's page.
+      text: Role-based caregiver invitations and read-only sharing, with live care-log updates through Turbo Streams.
     - lead: Travel and time zones
-      text: On a trip, one confirmation moves the household's time zone and city, and every saved meal keeps the time that was typed.
+      text: One-tap travel mode updates the household time zone and shifts saved meals in one transaction, preserving entered times.
     - lead: Appetite and weather
       text: Compares how much the pet eats on cooler and warmer days, using daily highs and lows from Open-Meteo.
     - lead: Price scraping
-      text: A monthly Nokogiri scraper ranks favorite kibbles from two Taiwan shopping sites by NT$ per kg.
+      text: A monthly scraper ranks favorite kibbles from two Taiwan shopping sites by NT$ per kg, follows robots.txt and alerts on layout changes.
     - lead: Background work
-      text: Care and weight reminders at each household's local time, plus daily Google Drive backups.
+      text: Reminders at each household's local time fall back from Android push to LINE to email; Google Drive backups run daily.
     - lead: Fair food rankings
       text: Foods are ranked by a recency-weighted score against the pet's usual for that type, so one great day can't top the list.
     - lead: Unstructured to structured
-      text: Gemini vision reads health-checkup photos into a 41-value form; reports show what changed and what is out of range.
+      text: Gemini vision turns health-checkup photos into validated records of up to 41 values; reports show what changed and what is out of range.
     - lead: Testing and CI
-      text: Minitest with browser tests, plus Brakeman, RuboCop and dependency audits; security reviews are written up in the architecture doc.
+      text: About 1,040 tests (107 browser), plus Brakeman, RuboCop and dependency audits; security reviews are written up in the architecture doc.
   stack: [Rails 8.1, PostgreSQL, Hotwire, Hotwire Native (Kotlin), Firebase Cloud Messaging, Tailwind CSS, Solid Queue, Nokogiri, Gemini, Railway]
 
 - name: Contact Manager
