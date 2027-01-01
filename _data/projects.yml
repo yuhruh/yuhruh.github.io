@@ -4,9 +4,9 @@
   year: 2026.10 — Present
   featured: true
   image: /assets/images/householdLogo.png
-  video: /assets/videos/household-intro.mp4
-  poster: /assets/images/household-intro-poster.jpg
-  video_label: A 96-second walkthrough of Household Tracker on a phone
+  video: /assets/videos/household-intro.mp4?v=20270101
+  poster: /assets/images/household-intro-poster.jpg?v=20270101
+  video_label: A 35-second walkthrough of Household Tracker on a phone
   live: https://household-tracker.up.railway.app
   live_label: Live app (try the demo)
   # A shared demo account with made-up data (web: bin/rails demo:create resets it and prints a new password)
